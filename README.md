@@ -19,6 +19,27 @@ supabase/schema.sql     database tables and security rules
 
 ---
 
+## Private accounts setup
+
+For an accounts-only rollout, create a fresh Supabase project and apply
+[`supabase/migrations/20261202000000_private_accounts.sql`](supabase/migrations/20261202000000_private_accounts.sql)
+once in SQL Editor or through your migration workflow. The staging project
+already has this schema. Use the migration here for new projects. The older
+`schema.sql` below also creates the prototype leaderboard and multiplayer
+database and is intended for the earlier setup.
+
+Set `supabaseUrl` and the browser publishable key (`supabaseAnonKey` in
+`config.js`) to the values for your deployment environment. In Supabase
+Authentication → URL Configuration, set Site URL and add the actual app
+origin with a trailing slash to Redirect URLs. Email confirmation and recovery
+links should be opened in the same browser profile that requested them.
+
+Before release, save progress using a test learner and run
+[`supabase/tests/account_read_isolation.sql`](supabase/tests/account_read_isolation.sql)
+in SQL Editor. It uses a read-only transaction and returns only a pass message.
+Also check email confirmation, guest import, login in a separate browser
+session, a new review syncing between sessions, and password recovery.
+
 ## Launch in about 20 minutes
 
 ### 1. Create the Supabase project (5 min)
