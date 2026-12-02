@@ -110,7 +110,7 @@ document.addEventListener('keydown',e=>{ if(keyHandler) keyHandler(e); });
 
 function topbar(level){
   return `<header class="top">
-    <a class="brand" href="#/" aria-label="${esc(APP)} home"><b>${esc(APP)}</b>${level ? `<span>${level}</span>` : ''}</a>
+    <a class="brand" href="#/" aria-label="${esc(APP)} home"><span class="brand-mark" aria-hidden="true"></span>${level ? `<span class="brand-level">${level}</span>` : ''}</a>
     <div class="spacer"></div>
     <span class="pill" title="Days in a row">🔥 ${currentStreak()}</span>
     <span class="pill" title="Points earned">⭐ ${S.xp}</span>
