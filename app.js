@@ -106,7 +106,7 @@ function wordOfDay(cards){
 function route(){ const h=location.hash.replace(/^#\/?/,'').split('/'); return {name:h[0]||'home',arg:h[1],arg2:h[2]}; }
 window.addEventListener('hashchange',render);
 let session=null, keyHandler=null;
-document.addEventListener('keydown',e=>{ if(keyHandler) keyHandler(e); });
+document.addEventListener('keydown',e=>{ if(keyHandler && !$('#name-dialog')?.open) keyHandler(e); });
 
 function topbar(level){
   return `<header class="top">
@@ -163,6 +163,40 @@ function levelNav(current){
   }).join('')}</nav>`;
 }
 
+function greeting(){
+  const name=S.learnerName;
+  if(todayCount()>=S.goal) return name ? `Bravo, ${name} !` : 'Objectif atteint !';
+  const hour=new Date().getHours();
+  const salutation=hour>=18||hour<4 ? 'Bonsoir' : 'Bonjour';
+  return name ? `${salutation}, ${name} !` : `${salutation} !`;
+}
+
+function askForName(){
+  const dialog=$('#name-dialog');
+  if(S.namePromptSeen || typeof dialog?.showModal!=='function') return;
+  const input=$('#learner-name');
+  input.addEventListener('input',()=>input.setCustomValidity(''));
+  $('#name-form').addEventListener('submit',event=>{
+    event.preventDefault();
+    const name=input.value.trim();
+    if(!name){
+      input.setCustomValidity('Enter a name or choose Skip.');
+      input.reportValidity();
+      return;
+    }
+    S.learnerName=name;
+    const heading=$('#greeting');
+    if(heading) heading.textContent=greeting();
+    dialog.close();
+  });
+  $('#skip-name').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>{
+    S.namePromptSeen=true;
+    save();
+  },{once:true});
+  dialog.showModal();
+}
+
 // Home
 function renderHome(level){
   const index=LEVELS.indexOf(level);
@@ -181,13 +215,11 @@ function renderHome(level){
   const {learned,total}=levelStats(level);
   const next=LEVELS[index+1];
   const due=allDue(level).length, n=todayCount(), pct=Math.min(100,Math.round(n/S.goal*100));
-  const hour=new Date().getHours(); const hello = hour>=18||hour<4 ? 'Bonsoir' : 'Bonjour';
-  const greet = n>=S.goal ? 'Objectif atteint !' : `${hello} !`;
   const nx=decks.find(k=>BYCAT[k.id].some(x=>!hasLearned(x.id)))||decks[0];
   const w=wordOfDay(cards);
   let html = topbar(level) + levelNav(level) + `
   <section class="hello">
-    <div><h1>${greet}</h1><p>${level} · ${learned} of ${total} cards learned.</p>
+    <div><h1 id="greeting">${esc(greeting())}</h1><p>${level} · ${learned} of ${total} cards learned.</p>
       ${next && unlocked(next) ? `<p><a href="${levelLink(next)}">Continue to ${next}</a></p>` :
         next ? `<p>Learn all ${level} cards to unlock ${next}.</p>` : ''}
     </div>
@@ -413,6 +445,7 @@ async function boot(){
     if(S.unlockedLevel!==previous) save();
   }catch(e){ $('#app').innerHTML='<div class="empty"><p>The word list could not load. Check your connection and reload the page.</p></div>'; return; }
   render();
+  askForName();
 }
 boot();
 })();
