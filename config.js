@@ -1,14 +1,17 @@
 /*
- * Optional Supabase settings for the browser client.
- * Use a publishable key or a legacy anon key from Project Settings.
- * Database policies in schema.sql control access. Keep privileged keys private.
+ * Production browser configuration.
+ * Find the browser publishable key in Supabase: Project Settings → API Keys.
+ * The publishable key is intended for browser use. Account access is
+ * controlled by database grants and row-level security.
+ * Never paste the "service_role" key into this file.
  */
 window.APP_CONFIG = {
   appName: "Petites Fiches",
-  supabaseUrl: "https://YOUR-PROJECT-ID.supabase.co",
-  supabaseAnonKey: "YOUR-ANON-PUBLIC-KEY",
-  // Enable this after configuring the Google provider in Supabase Auth.
+  supabaseUrl: "https://kwvjhwvayjxyfocqvdjy.supabase.co",
+  supabaseAnonKey: "sb_publishable_UJLE6tXIgYI_fVDFm6HXgg_E016ohdy",
+  // Turn on after enabling Google in Supabase → Authentication → Providers.
   googleSignIn: false,
-  // Contact address for the privacy notice.
+  sharedFeatures: false,
+  // Shown on the privacy page.
   contactEmail: "hello@example.com"
 };

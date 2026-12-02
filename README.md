@@ -12,7 +12,7 @@ Petites Fiches is a browser app for practising beginner French vocabulary. It co
 - Review cards when they are due. Correct answers move cards to longer intervals, while missed cards return sooner.
 - Track points, streaks and daily progress on the device you use to study.
 
-The repository also contains a Supabase prototype for user accounts, cloud progress, a leaderboard and multiplayer quizzes. The public demo has account features disabled.
+The account client supports private profiles and cloud progress through Supabase. The repository also contains an earlier prototype for a leaderboard and multiplayer quizzes.
 
 ## How it works
 
@@ -50,13 +50,12 @@ python3 build_vocab.py
 
 Keep existing card IDs when correcting a word or changing its category. Saved progress uses those IDs to identify cards.
 
-## Optional Supabase setup
+## Supabase accounts
 
-Use a separate test project if you want to try the account or multiplayer prototype.
-
-1. Run `schema.sql` in the Supabase SQL Editor.
+1. In a fresh Supabase project, apply the [private accounts migration](supabase/migrations/20261202000000_private_accounts.sql).
 2. Set the project URL and browser publishable key in `config.js`. Keep database credentials and privileged keys out of client files.
 3. In Supabase Auth, set the site URL and allow the exact app URL as a redirect. Add the local URL if you are testing locally.
-4. Test signup, progress saving and live games with test accounts. Public email signup requires a configured email provider.
+4. Configure an email provider before inviting public users. Test email confirmation, login, password recovery and progress sync.
+5. Save progress with a test account, then run the [account isolation check](supabase/tests/account_read_isolation.sql) in SQL Editor.
 
-The prototype calculates game scores in the host browser and submits profile points from the learner’s browser. Server validation is needed before these scores can be used for competitive rankings.
+The older `schema.sql` contains the leaderboard and multiplayer prototype. It is independent of the private accounts migration.

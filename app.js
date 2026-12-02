@@ -1,5 +1,5 @@
 /* Petites Fiches runs in the browser and loads its catalogue from /vocabulary.json.
- * The optional Supabase integration uses the schema in schema.sql.
+ * The optional Supabase integration uses the migration in supabase/migrations.
  */
 (function(){
 "use strict";
@@ -19,30 +19,138 @@ function fresh(){ return {cards:{},xp:0,streak:0,lastDay:null,today:{date:null,n
 function normalize(s){ const f=fresh(); s=Object.assign(f,s||{}); s.week=s.week||f.week; s.games=Object.assign(f.games,s.games||{}); s.today=s.today||f.today; s.cards=s.cards||{}; return s; }
 function loadLocal(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.cards) return normalize(s); }catch(e){} return fresh(); }
 let S = loadLocal();
+if (S.owner) S = fresh();
 
 const ACC = {ready:!CONFIGURED, id:null, email:'', name:'', avatar:'🙂', synced:false};
-let saveT=null, playerT=null;
-function saveLocal(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
-function save(){
-  saveLocal();
-  if(sb && ACC.id){ clearTimeout(saveT); saveT=setTimeout(pushProgress, 1500); clearTimeout(playerT); playerT=setTimeout(pushPlayer, 4000); }
+const SHARED = CFG.sharedFeatures === true;
+let saveT, account;
+const memory = new Map();
+let writer, sequence = 0, lastRecordedAt = 0;
+const accountKey = id => KEY + ':account:' + id;
+function localRead(key){
+  try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
 }
-let pushing=false, pushAgain=false;
-async function pushProgress(){
-  if(!sb||!ACC.id) return;
-  if(pushing){ pushAgain=true; return; } pushing=true;
-  const {error}=await sb.from('progress').upsert({user_id:ACC.id, data:S, updated_at:new Date().toISOString()});
-  if(!error) ACC.synced=true;
-  pushing=false; if(pushAgain){ pushAgain=false; pushProgress(); }
+function localWrite(key, value){
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
 }
-async function pushPlayer(){
-  if(!sb||!ACC.id) return;
-  const st=globalStats(), wk=weekKey();
-  await sb.from('profiles').update({xp:S.xp, learned:st.learned, mastered:st.mastered, streak:currentStreak(), week_key:wk,
-    week_xp:S.week.key===wk?S.week.xp:0, games_played:S.games.played, games_won:S.games.won, last_active:new Date().toISOString()}).eq('id',ACC.id);
+function localRemove(key){ try { localStorage.removeItem(key); } catch {} }
+function pending(id){
+  const prefix = accountKey(id) + ':change:';
+  const entries = new Map([...memory].filter(([key]) => key.startsWith(prefix)));
+  try {
+    for(let i=0; i<localStorage.length; i++){
+      const key=localStorage.key(i);
+      if(key?.startsWith(prefix) && !entries.has(key)){
+        const change=localRead(key);
+        if(change) entries.set(key, change);
+      }
+    }
+  } catch {}
+  return [...entries].sort(([,a],[,b]) => a.at-b.at || a.writer.localeCompare(b.writer) || a.seq-b.seq);
 }
-function flushNow(){ if(sb&&ACC.id){ clearTimeout(saveT); clearTimeout(playerT); pushProgress(); pushPlayer(); } }
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') flushNow(); });
+function record(change, source, at=Date.now()){
+  if(!writer) writer=crypto.randomUUID();
+  const writerId=source || writer, seq=source ? 1 : ++sequence;
+  const key=accountKey(account.id)+':change:'+writerId+':'+seq;
+  lastRecordedAt=Math.max(at,lastRecordedAt);
+  const entry={...change, writer:writerId, seq, at:lastRecordedAt, epoch:S.epoch || (account.loaded ? 'initial' : null)};
+  const durable=localWrite(key, entry);
+  if(!durable){
+    memory.set(key, entry);
+    toast('Browser storage is unavailable. Keep this tab open until your progress syncs.');
+  }
+  return {durable,key,entry};
+}
+function save(change, at){
+  if(!account){ localWrite(KEY,S); return; }
+  const recorded=record(change,undefined,at);
+  showSync(false);
+  clearTimeout(saveT);
+  saveT=setTimeout(flushNow, 700);
+  return recorded;
+}
+function showSync(saved){
+  ACC.synced=saved;
+  const label=$('#syncStatus');
+  if(label) label.textContent=saved ? 'progress saved to your account' : 'progress pending sync';
+}
+function reconcile(remote, changes, id){
+  let state=normalize(JSON.parse(JSON.stringify(remote || {})));
+  let changed=false;
+  const acknowledged=[];
+  for(const [key, change] of changes){
+    acknowledged.push(key);
+    const applied=state.applied || {};
+    if((applied[change.writer] || 0)>=change.seq) continue;
+    changed=true;
+    if(change.epoch===null || (state.epoch || 'initial')===change.epoch){
+      if(change.review) applyGrade(state, change.review.id, change.review.good, change.at);
+      if(change.settings) Object.assign(state, change.settings);
+      if(change.reset) state=normalize({dir:state.dir, goal:state.goal, epoch:key.split(':change:')[1]});
+      if(change.guest){
+        const epoch=state.epoch;
+        state=mergeStates(state,change.guest);
+        state.epoch=epoch;
+      }
+      if(change.game){
+        state.games.lastCode=change.game.code;
+        state.games.played++;
+        if(change.game.won) state.games.won++;
+        addXp(change.game.xp,state,change.at);
+        touchDay(state,change.at);
+      }
+    }
+    state.applied={...applied,[change.writer]:change.seq};
+  }
+  state.owner=id;
+  return {state,changed,acknowledged};
+}
+async function sync(ctx){
+  for(let attempt=0; attempt<4 && account===ctx; attempt++){
+    const {data:row,error}=await sb.from('progress').select('data,revision').eq('user_id',ctx.id).maybeSingle();
+    if(error || account!==ctx) return;
+    const {state,changed,acknowledged}=reconcile(row?.data,pending(ctx.id),ctx.id);
+    if(changed){
+      const table=sb.from('progress');
+      const write=row ? table.update({data:state}).eq('user_id',ctx.id).eq('revision',row.revision)
+        : table.insert({user_id:ctx.id,data:state});
+      const result=await write.select('revision').maybeSingle();
+      if(result.error?.code==='23505' || (!result.error && !result.data)) continue;
+      if(result.error) return;
+    }
+    if(account!==ctx) return;
+    for(const key of acknowledged){ localRemove(key); memory.delete(key); }
+    ctx.loaded=true;
+    localWrite(accountKey(ctx.id),state);
+    const remaining=pending(ctx.id);
+    S=reconcile(state,remaining,ctx.id).state;
+    showSync(!remaining.length);
+    const stats=$('#profileStats');
+    if(stats){
+      const values=profileStats();
+      stats.querySelectorAll('[data-stat]').forEach(el => {el.textContent=values[el.dataset.stat];});
+    }
+    if(!remaining.length) return;
+  }
+}
+function flushNow(){
+  const ctx=account;
+  if(!ctx) return;
+  if(!ctx.running){
+    if(pending(ctx.id).length) showSync(false);
+    ctx.running=sync(ctx).catch(()=>{}).finally(()=>{
+      ctx.running=null;
+      if(account===ctx && pending(ctx.id).length){
+        clearTimeout(saveT);
+        saveT=setTimeout(flushNow, 5000);
+      }
+    });
+  }
+  return ctx.running;
+}
+document.addEventListener('visibilitychange',()=>{ if(sb) flushNow(); });
+window.addEventListener('online',flushNow);
+window.addEventListener('focus',flushNow);
 
 function mergeStates(a,b){
   const base=normalize(JSON.parse(JSON.stringify(a.xp>=b.xp?a:b))), other=a.xp>=b.xp?b:a;
@@ -51,40 +159,46 @@ function mergeStates(a,b){
   return base;
 }
 async function loadAccount(user){
-  ACC.id=user.id; ACC.email=user.email||'';
-  let prof=null;
-  for(let i=0;i<3 && !prof;i++){ const r=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle(); prof=r.data; if(!prof) await new Promise(r=>setTimeout(r,600)); }
-  if(prof){ ACC.name=prof.display_name; ACC.avatar=prof.avatar; }
-  const {data:row}=await sb.from('progress').select('data').eq('user_id',user.id).maybeSingle();
-  const local=S;
-  const localIsMine = !local.owner || local.owner===user.id;
-  const localHas = Object.keys(local.cards).length>0;
-  if(row && row.data && Object.keys(row.data).length){
-    const remote=normalize(row.data);
-    S = (localIsMine && localHas) ? mergeStates(remote, local) : remote;
-  } else {
-    S = localIsMine ? local : fresh();
+  const legacy=loadLocal();
+  const cached=localRead(accountKey(user.id));
+  const ctx={id:user.id,loaded:!!cached};
+  account=ctx; ACC.id=user.id; ACC.email=user.email||''; ACC.name=''; ACC.avatar='🙂';
+  S=reconcile(cached,pending(user.id),user.id).state;
+  showSync(false);
+  if((!legacy.owner || legacy.owner===user.id) && Object.keys(legacy.cards).length){
+    legacy.importId ||= crypto.randomUUID();
+    const stableImport=localWrite(KEY,legacy);
+    if(record({guest:legacy},legacy.importId).durable && stableImport) localRemove(KEY);
+    S=reconcile(cached,pending(user.id),user.id).state;
   }
-  S.owner=user.id; saveLocal(); ACC.synced=true;
-  pushProgress(); pushPlayer();
+  const profile=sb.from('profiles').select('display_name,avatar').eq('id',user.id).maybeSingle();
+  const [{data:prof}]=await Promise.all([profile,flushNow()]);
+  if(account!==ctx) return false;
+  if(prof){ ACC.name=prof.display_name; ACC.avatar=prof.avatar; }
+  return true;
 }
-function signedOut(){ ACC.id=null; ACC.name=''; ACC.email=''; ACC.avatar='🙂'; ACC.synced=false; S=fresh(); try{localStorage.removeItem(KEY);}catch(e){} }
+function signedOut(){
+  clearTimeout(saveT);
+  account=null;
+  ACC.id=null; ACC.name=''; ACC.email=''; ACC.avatar='🙂'; ACC.synced=false;
+  S=loadLocal();
+  if(S.owner) S=fresh();
+}
 
 async function initAuth(){
   if(!sb){ ACC.ready=true; return; }
-  let handled=false;
   sb.auth.onAuthStateChange((event, session)=>{
     setTimeout(async ()=>{ // Run async work after the auth callback returns.
       if(event==='PASSWORD_RECOVERY'){ location.hash='#/reset'; }
       if(event==='SIGNED_OUT'){ signedOut(); ACC.ready=true; render(); return; }
-      if(session && session.user && session.user.id!==ACC.id && (event==='SIGNED_IN'||event==='INITIAL_SESSION')){
-        await loadAccount(session.user); ACC.ready=true; cleanUrl();
+      if(session && session.user && session.user.id!==ACC.id && (['SIGNED_IN','INITIAL_SESSION','PASSWORD_RECOVERY'].includes(event))){
+        if(!await loadAccount(session.user)) return;
+        ACC.ready=true; cleanUrl();
         const r=route().name; let next=null; try{ next=sessionStorage.getItem('pf-next'); sessionStorage.removeItem('pf-next'); }catch(e){}
         if(['login','signup'].includes(r)) location.hash=next||'#/'; else if(!['study','game'].includes(r)) render();
         return;
       }
       if(event==='INITIAL_SESSION' && !session){ ACC.ready=true; if(!['study'].includes(route().name)) render(); }
-      handled=true;
     },0);
   });
   setTimeout(()=>{ if(!ACC.ready){ ACC.ready=true; render(); } }, 6000);
@@ -109,7 +223,7 @@ function dayStr(ts){ const d=new Date(ts); return d.getFullYear()+'-'+String(d.g
 const todayStr=()=>dayStr(Date.now());
 function todayCount(){ return S.today.date===todayStr()? S.today.n : 0; }
 function currentStreak(){ const t=todayStr(), y=dayStr(Date.now()-DAY); return (S.lastDay===t||S.lastDay===y)? S.streak : 0; }
-function weekKey(){ const d=new Date(); const day=(d.getDay()+6)%7; d.setHours(0,0,0,0); d.setDate(d.getDate()-day); return dayStr(d.getTime()); }
+function weekKey(ts=Date.now()){ const d=new Date(ts); const day=(d.getDay()+6)%7; d.setHours(0,0,0,0); d.setDate(d.getDate()-day); return dayStr(d.getTime()); }
 function firstName(){ return (ACC.name||'').trim().split(/\s+/)[0]||''; }
 function avatar(emoji, cls='avatar'){ return `<span class="${cls}" aria-hidden="true">${esc(emoji||'🙂')}</span>`; }
 
@@ -126,14 +240,37 @@ function speak(text){
 let toastT; function toast(msg){ let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t);} t.textContent=msg; clearTimeout(toastT); toastT=setTimeout(()=>t.remove(),2600); }
 
 // Study scheduling
-function addXp(n){ S.xp+=n; const wk=weekKey(); if(S.week.key!==wk) S.week={key:wk,xp:0}; S.week.xp+=n; }
-function touchDay(){ const t=todayStr(); if(S.today.date!==t){ const y=dayStr(Date.now()-DAY); S.streak=(S.lastDay===y)? S.streak+1 : 1; S.lastDay=t; S.today={date:t,n:0}; } }
-function grade(id, good){
-  const now=Date.now(); const s=S.cards[id]||{b:0,d:now,n:0};
-  s.n=(s.n||0)+1;
-  if(good){ s.b=Math.min(s.b+1,5); s.d=now+INTERVALS[s.b]*DAY; addXp(10); }
-  else { s.b=Math.max(1,s.b-1); s.d=now+10*60*1000; addXp(2); }
-  S.cards[id]=s; touchDay(); S.today.n++; save();
+function addXp(n,state=S,at=Date.now()){
+  state.xp+=n;
+  const wk=weekKey(at);
+  if(!state.week.key || state.week.key<wk) state.week={key:wk,xp:0};
+  if(state.week.key===wk) state.week.xp+=n;
+}
+function touchDay(state=S,at=Date.now()){
+  const day=dayStr(at);
+  if(state.today.date && state.today.date>=day) return;
+  const yesterday=new Date(at);
+  yesterday.setDate(yesterday.getDate()-1);
+  state.streak=state.lastDay===dayStr(yesterday.getTime()) ? state.streak+1 : 1;
+  state.lastDay=day; state.today={date:day,n:0};
+}
+function applyGrade(state,id,good,at){
+  const card=state.cards[id] || {b:0,d:at,n:0};
+  card.n=(card.n||0)+1;
+  if(!card.reviewedAt || card.reviewedAt<=at){
+    card.b=good ? Math.min(card.b+1,5) : Math.max(1,card.b-1);
+    card.d=at+(good ? INTERVALS[card.b]*DAY : 10*60*1000);
+    card.reviewedAt=at;
+  }
+  state.cards[id]=card;
+  addXp(good ? 10 : 2,state,at);
+  touchDay(state,at);
+  if(state.today.date===dayStr(at)) state.today.n++;
+}
+function grade(id,good){
+  const at=Math.max(Date.now(),lastRecordedAt);
+  applyGrade(S,id,good,at);
+  save({review:{id,good}},at);
 }
 function buildSession(pool){
   const now=Date.now();
@@ -187,7 +324,7 @@ async function shareApp(){
 function gate(title, text){
   try{ sessionStorage.setItem('pf-next', location.hash); }catch(e){}
   $('#app').innerHTML = topbar(route().name==='leaders'?'leaders':route().name==='live'?'live':'profile') + `<div class="gate"><div class="panel"><h2>${title}</h2><p>${text}</p>
-    <div class="btns"><a class="cta" href="#/signup">Create a free account</a><a class="cta alt" href="#/login">I already have one</a></div></div></div>`;
+    ${sb && (SHARED || route().name==='profile') ? '<div class="btns"><a class="cta" href="#/signup">Create a free account</a><a class="cta alt" href="#/login">I already have one</a></div>' : ''}</div></div>`;
   bindTop();
 }
 
@@ -244,7 +381,7 @@ function renderLogin(){
 function renderSignup(){
   if(ACC.id){ location.hash='#/'; return; }
   const hasLocal=Object.keys(S.cards).length>0;
-  if(!authShell('Créer un compte','Save your progress on every device, join the leaderboard and play live with friends.',
+  if(!authShell('Créer un compte','Save your study progress and pick up where you left off on another device.',
     `${googleBlock()}<form id="f" novalidate>
       <label class="field">Your name<input id="nm" maxlength="30" autocomplete="nickname" required placeholder="How friends will see you"></label>
       <label class="field">Email<input id="em" type="email" autocomplete="email" required></label>
@@ -255,7 +392,7 @@ function renderSignup(){
   bindGoogle();
   $('#f').onsubmit=async e=>{ e.preventDefault(); $('#aErr').textContent=''; $('#aOk').textContent='';
     const name=$('#nm').value.trim(), email=$('#em').value.trim(), pw=$('#pw').value;
-    if(!name){ $('#aErr').textContent='Add your name so friends can find you on the leaderboard.'; return; }
+    if(!name){ $('#aErr').textContent='Add a name for your profile.'; return; }
     if(pw.length<8){ $('#aErr').textContent='Use a password with at least 8 characters.'; return; }
     const go=$('#go'); go.disabled=true;
     const {data,error}=await sb.auth.signUp({email, password:pw, options:{data:{display_name:name}, emailRedirectTo:location.origin+'/'}});
@@ -293,7 +430,7 @@ function renderHome(){
   const greet = n>=S.goal ? (nm?`Bravo, ${esc(nm)} !`:'Objectif atteint !') : (nm? `${hello}, ${esc(nm)} !` : `${hello} !`);
   const sub = learnedAll ? `You've learned ${learnedAll} of ${CARDS.length} words. Pick a deck, or clear the cards waiting for review.`
                          : `${CARDS.length} everyday French words in ${CATS.length} themed decks, with audio. Choose a deck to study and review cards as they become due.`;
-  const banner = (!ACC.id && sb && ACC.ready) ? `<div class="banner">You're studying as a guest, so progress stays on this device. <a href="#/signup">Create a free account</a> to save it everywhere, join the leaderboard and play live with friends.</div>` : '';
+  const banner = (!ACC.id && sb && ACC.ready) ? `<div class="banner">You're studying as a guest, so progress stays on this device. <a href="#/signup">Create a free account</a> to sync it across devices.</div>` : '';
   const nx=CATS.find(k=>BYCAT[k.id].some(x=>!S.cards[x.id]))||CATS[0];
   const w=wordOfDay();
   let html = topbar('home') + banner + `
@@ -381,7 +518,7 @@ function studyShell(inner){
       </div>
     </div>${inner}</div>`;
 }
-function bindDir(){ document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{S.dir=b.dataset.dir;save();renderCard();}); }
+function bindDir(){ document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{S.dir=b.dataset.dir;save({settings:{dir:S.dir}});renderCard();}); }
 function requeue(s,c){ if(!s.requeued.has(c.id)){ s.requeued.add(c.id); s.ids.splice(Math.min(s.i+4,s.ids.length),0,c.id); } }
 
 function renderCard(){
@@ -494,23 +631,28 @@ function renderDone(){
 }
 
 // Profile settings
+function profileStats(){
+  const st=globalStats();
+  return [S.xp,currentStreak(),st.learned,st.mastered,todayCount(),S.week.key===weekKey()?S.week.xp:0,S.games.played,S.games.won];
+}
 function renderProfile(){
   if(!ACC.ready){ $('#app').innerHTML=topbar('profile')+`<div class="empty"><p>Loading your profile…</p></div>`; bindTop(); return; }
+  if(!sb) return gate('Your profile','Accounts are not switched on for this site yet.');
   if(!ACC.id) return gate('Your profile','Create a free account to keep your progress on every device, set a name and avatar, and see your stats.');
   const st=globalStats(), n=todayCount();
   const since = new Date(S.since||Date.now()).toLocaleDateString(undefined,{month:'long',year:'numeric'});
   $('#app').innerHTML = topbar('profile') + `
     <div class="profile-head">${avatar(ACC.avatar,'avatar lg')}
-      <div><h1>${esc(ACC.name||'You')}</h1><p style="margin:4px 0 0;color:var(--ink-soft)">Learning since ${esc(since)} · ${ACC.synced?'progress saved to your account':'saving…'}</p></div></div>
-    <div class="statgrid">
-      <div class="stat"><b>${S.xp}</b><span>points</span></div>
-      <div class="stat"><b>${currentStreak()}</b><span>day streak</span></div>
-      <div class="stat"><b>${st.learned}</b><span>words learned</span></div>
-      <div class="stat"><b>${st.mastered}</b><span>words mastered</span></div>
-      <div class="stat"><b>${n}</b><span>cards today</span></div>
-      <div class="stat"><b>${S.week.key===weekKey()?S.week.xp:0}</b><span>points this week</span></div>
-      <div class="stat"><b>${S.games.played}</b><span>live games</span></div>
-      <div class="stat"><b>${S.games.won}</b><span>live wins</span></div>
+      <div><h1>${esc(ACC.name||'You')}</h1><p style="margin:4px 0 0;color:var(--ink-soft)">Learning since ${esc(since)} · <span id="syncStatus" role="status">${ACC.synced?'progress saved to your account':'progress pending sync'}</span></p></div></div>
+    <div class="statgrid" id="profileStats">
+      <div class="stat"><b data-stat="0">${S.xp}</b><span>points</span></div>
+      <div class="stat"><b data-stat="1">${currentStreak()}</b><span>day streak</span></div>
+      <div class="stat"><b data-stat="2">${st.learned}</b><span>words learned</span></div>
+      <div class="stat"><b data-stat="3">${st.mastered}</b><span>words mastered</span></div>
+      <div class="stat"><b data-stat="4">${n}</b><span>cards today</span></div>
+      <div class="stat"><b data-stat="5">${S.week.key===weekKey()?S.week.xp:0}</b><span>points this week</span></div>
+      <div class="stat"><b data-stat="6">${S.games.played}</b><span>live games</span></div>
+      <div class="stat"><b data-stat="7">${S.games.won}</b><span>live wins</span></div>
     </div>
     <div class="two">
       <div class="panel"><h2>Daily goal</h2><p>How many cards you want to study each day.</p>
@@ -519,34 +661,39 @@ function renderProfile(){
         ${GROUPS.map(g=>{ const ids=CATS.filter(c=>c.group===g).flatMap(c=>BYCAT[c.id]); const l=ids.filter(c=>box(c.id)>=1).length, m=ids.filter(c=>box(c.id)>=4).length;
           return `<div class="gprog"><span>${esc(g)}</span><span class="bar"><i class="m" style="width:${m/ids.length*100}%"></i><i class="l" style="width:${(l-m)/ids.length*100}%"></i></span><span style="text-align:right;color:var(--ink-soft)">${Math.round(l/ids.length*100)}%</span></div>`; }).join('')}
       </div>
-      <div class="panel"><h2>Name & avatar</h2><p>This is how you appear on the leaderboard and in live games.</p>
+      <div class="panel"><h2>Name & avatar</h2><p>Choose the name and avatar shown on your profile.</p>
         <label class="field">Name<input id="pName" maxlength="30" value="${esc(ACC.name)}"></label>
         <div class="emoji-pick" role="group" aria-label="Avatar">${AVATARS.map(a=>`<button data-av="${a}" aria-pressed="${a===ACC.avatar}" aria-label="Avatar ${a}">${a}</button>`).join('')}</div>
         <button class="cta" id="pSave" style="margin-top:14px">Save changes</button><p class="err" id="pErr" role="alert"></p><p class="ok" id="pOk" role="status"></p></div>
       <div class="panel"><h2>Account</h2><p>Signed in as <b>${esc(ACC.email)}</b></p>
         <button class="cta alt" id="signOut">Log out</button>
         <p style="margin:18px 0 0"><button class="linkbtn" id="reset">Reset my study progress</button></p>
-        <p style="margin:10px 0 0"><button class="danger" id="delAcc">Delete my account</button></p></div>
+        ${CFG.accountDeletion ? '<p style="margin:10px 0 0"><button class="danger" id="delAcc">Delete my account</button></p>' : ''}</div>
     </div>${footer()}`;
   bindTop();
   let pickAv=ACC.avatar;
-  document.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{ S.goal=+b.dataset.goal; save(); renderProfile(); });
+  document.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{ S.goal=+b.dataset.goal; save({settings:{goal:S.goal}}); renderProfile(); });
   document.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{ pickAv=b.dataset.av; document.querySelectorAll('[data-av]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
   $('#pSave').onclick=async()=>{ const nm=$('#pName').value.trim(); $('#pErr').textContent=''; $('#pOk').textContent='';
     if(!nm){ $('#pErr').textContent='Your name can’t be empty.'; return; }
     const {error}=await sb.from('profiles').update({display_name:nm, avatar:pickAv}).eq('id',ACC.id);
     if(error){ $('#pErr').textContent='Could not save. Check your connection and try again.'; return; }
     ACC.name=nm; ACC.avatar=pickAv; renderProfile(); toast('Profile saved'); };
-  $('#signOut').onclick=async()=>{ flushNow(); await new Promise(r=>setTimeout(r,400)); await sb.auth.signOut(); location.hash='#/'; };
-  $('#reset').onclick=()=>{ if(confirm('Reset all study progress, points and streak? Your leaderboard score goes back to zero.')){ const keep={dir:S.dir,goal:S.goal,owner:S.owner}; S=normalize(keep); save(); flushNow(); render(); } };
-  $('#delAcc').onclick=async()=>{ if(!confirm('Delete your account and all your progress for good? This can’t be undone.')) return;
+  $('#signOut').onclick=async()=>{ const {error}=await sb.auth.signOut(); if(error){ toast('Could not log out. Try again.'); return; } location.hash='#/'; };
+  $('#reset').onclick=()=>{
+    if(!confirm('Reset all study progress, points and streak?')) return;
+    const {key,entry}=save({reset:true});
+    S=reconcile(S,[[key,entry]],ACC.id).state;
+    flushNow(); render();
+  };
+  if($('#delAcc')) $('#delAcc').onclick=async()=>{ if(!confirm('Delete your account and all your progress for good? This can’t be undone.')) return;
     const {error}=await sb.rpc('delete_my_account'); if(error){ toast('Could not delete the account. Try again later.'); return; }
     await sb.auth.signOut(); signedOut(); location.hash='#/'; toast('Your account has been deleted'); };
 }
 
 // Leaderboard
 function renderLeaders(tab){
-  if(!sb) return gate('Leaderboard','Accounts are not switched on for this site yet.');
+  if(!SHARED || !sb) return gate('Leaderboard','Accounts are not switched on for this site yet.');
   if(!ACC.ready){ $('#app').innerHTML=topbar('leaders')+`<div class="empty"><p>Loading…</p></div>`; bindTop(); return; }
   if(!ACC.id) return gate('See who’s learning','Create a free account to join the leaderboard and compare your progress with friends.');
   $('#app').innerHTML = topbar('leaders') + `
@@ -580,7 +727,7 @@ function renderLeaders(tab){
 const CODE_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const SHAPES=['▲','◆','●','■'];
 function renderLive(joinCode){
-  if(!sb) return gate('Play live','Accounts are not switched on for this site yet.');
+  if(!SHARED || !sb) return gate('Play live','Accounts are not switched on for this site yet.');
   if(!ACC.ready){ $('#app').innerHTML=topbar('live')+`<div class="empty"><p>Loading…</p></div>`; bindTop(); return; }
   if(!ACC.id) return gate('Play live with friends','Create an account to host or join a live quiz.');
   const pre = route().arg && CAT[route().arg] ? route().arg : 'greetings';
@@ -635,6 +782,7 @@ async function joinGame(){
 function pts(ans, correctIdx, dur){ if(!ans || ans.c!==correctIdx) return 0; return Math.max(100, Math.round(1000 - 500*Math.min(ans.ms,dur)/dur)); }
 
 function renderGame(code){
+  if(!SHARED) return renderLive();
   if(!sb||!ACC.ready){ $('#app').innerHTML=topbar()+`<div class="empty"><p>Connecting…</p></div>`; bindTop(); return; }
   if(!ACC.id){ location.hash='#/live'; return; }
   const G={code, game:null, players:{}, names:{}, localStart:0, lastQ:-2, lastPhase:'', revealing:false, timer:null, tick:null, counted:false, fetching:false, again:false};
@@ -756,7 +904,7 @@ function renderGame(code){
     }
     const won = ranking[0]&&ranking[0][0]===ACC.id&&ranking[0][1]>0;
     const myScore=(g.scores||{})[ACC.id]||0;
-    if(!G.counted && S.games.lastCode!==code){ G.counted=true; S.games.lastCode=code; S.games.played++; if(won) S.games.won++; addXp(Math.round(myScore/50)); touchDay(); save(); flushNow(); }
+    if(!G.counted && S.games.lastCode!==code){ G.counted=true; S.games.lastCode=code; S.games.played++; if(won) S.games.won++; addXp(Math.round(myScore/50)); touchDay(); save({game:{code,won,xp:Math.round(myScore/50)}}); flushNow(); }
     const top=ranking.slice(0,3); const order=[top[1],top[0],top[2]]; const cls=['second','first','third'];
     root.innerHTML=`<div class="center"><h1 class="result-big" style="font-weight:400">${won?'Vous avez gagné !':'Partie terminée !'}</h1>
       <p style="color:var(--ink-soft)">${deck.emoji} ${esc(deck.name)} · you earned ${Math.round(myScore/50)} points</p></div>
