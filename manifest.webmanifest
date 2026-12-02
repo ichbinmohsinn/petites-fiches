@@ -1,7 +1,7 @@
 {
-  "name": "Petites Fiches — French flashcards",
+  "name": "Petites Fiches",
   "short_name": "Petites Fiches",
-  "description": "Learn A1 French vocabulary with flashcards, quizzes and live games with friends.",
+  "description": "Practise beginner French with flashcards, quizzes and spaced review.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F4F7FD",

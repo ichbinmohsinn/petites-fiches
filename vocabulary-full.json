@@ -1,7 +1,7 @@
 {
  "version": 1,
- "source": "French Test Master Notes (Prêt-à-parler 1, Units 2–11)",
- "level": "A1–A2",
+ "source": "French Test Master Notes (Prêt-à-parler 1, Units 2 to 11)",
+ "level": "A1 to A2",
  "categories": [
   {
    "id": "greetings",
@@ -1272,7 +1272,7 @@
    "id": "numbers-029",
    "fr": "soixante et onze",
    "en": "71",
-   "note": "60 + 11 — note the 'et'",
+   "note": "60 + 11. Notice the word 'et'.",
    "cat": "numbers"
   },
   {
@@ -1285,7 +1285,7 @@
    "id": "numbers-031",
    "fr": "quatre-vingts",
    "en": "80",
-   "note": "4 × 20 — takes -s when nothing follows",
+   "note": "4 × 20. Add -s when nothing follows.",
    "cat": "numbers"
   },
   {
@@ -2867,7 +2867,7 @@
    "en": "son",
    "gender": "m",
    "type": "noun",
-   "note": "🗣️ fees — the l is silent",
+   "note": "🗣️ fees (the l is silent)",
    "cat": "family"
   },
   {
@@ -4463,7 +4463,7 @@
    "en": "Mexico",
    "gender": "m",
    "type": "noun",
-   "note": "au Mexique — masculine even though it ends in -e",
+   "note": "au Mexique (masculine despite the ending -e)",
    "cat": "countries"
   },
   {
@@ -4641,7 +4641,7 @@
    "id": "countries-041",
    "fr": "Londres",
    "en": "London",
-   "note": "à Londres — cities take à",
+   "note": "à Londres (use à with cities)",
    "cat": "countries"
   },
   {
@@ -8288,8 +8288,8 @@
   },
   {
    "id": "restaurant-phrases-012",
-   "fr": "C'est bon ? — Oui, c'est délicieux !",
-   "en": "Is it good? — Yes, it's delicious!",
+   "fr": "C'est bon ? Oui, c'est délicieux !",
+   "en": "Is it good? Yes, it's delicious!",
    "type": "phrase",
    "cat": "restaurant-phrases"
   },
