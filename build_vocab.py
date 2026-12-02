@@ -1,16 +1,40 @@
-"""Rebuild data/vocabulary.json (compact, used by the app) from data/vocabulary-full.json (easy to edit).
+"""Build vocabulary.json from the editable vocabulary catalogue."""
 
-Usage:  python3 tools/build_vocab.py
-Edit words, translations, notes or categories in vocabulary-full.json, run this, then redeploy.
-"""
-import json, pathlib
-root = pathlib.Path(__file__).resolve().parent.parent
-full = json.loads((root / "data" / "vocabulary-full.json").read_text(encoding="utf-8"))
-cat_ids = [c["id"] for c in full["categories"]]
-out = {
-    "cats": [[c["id"], c["name"], c["emoji"], c["group"]] for c in full["categories"]],
-    "cards": [[c["id"], c["fr"], c["en"], c.get("gender", ""), c.get("type", ""), c.get("pron", ""), c.get("note", ""), cat_ids.index(c["cat"])]
-              for c in full["cards"]],
-}
-(root / "data" / "vocabulary.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-print(f"Wrote {len(out['cards'])} cards in {len(out['cats'])} categories.")
+import json
+from pathlib import Path
+
+
+def main():
+    root = Path(__file__).resolve().parent
+    source = json.loads((root / "vocabulary-full.json").read_text(encoding="utf-8"))
+    category_indexes = {
+        category["id"]: index for index, category in enumerate(source["categories"])
+    }
+
+    categories = [
+        [category["id"], category["name"], category["emoji"], category["group"]]
+        for category in source["categories"]
+    ]
+    cards = [
+        [
+            card["id"],
+            card["fr"],
+            card["en"],
+            card.get("gender", ""),
+            card.get("type", ""),
+            card.get("pron", ""),
+            card.get("note", ""),
+            category_indexes[card["cat"]],
+        ]
+        for card in source["cards"]
+    ]
+
+    data = json.dumps(
+        {"cats": categories, "cards": cards}, ensure_ascii=False, separators=(",", ":")
+    )
+    (root / "vocabulary.json").write_text(data, encoding="utf-8")
+    print(f"Wrote {len(cards)} cards in {len(categories)} categories.")
+
+
+if __name__ == "__main__":
+    main()

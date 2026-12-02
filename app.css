@@ -41,7 +41,7 @@ a{color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding:20px 20px 64px}
 @media (min-width:720px){.wrap{padding:28px 32px 80px}}
 
-/* ---------- Top bar ---------- */
+/* Top bar */
 .top{display:flex;align-items:center;gap:12px;margin-bottom:28px}
 .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
 .brand b{font-family:var(--f-word);font-weight:400;font-size:26px;letter-spacing:-.01em;white-space:nowrap}
@@ -51,7 +51,7 @@ a{color:inherit}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);font-weight:600;font-size:15px;white-space:nowrap}
 .icon-btn{border:0;background:var(--card);box-shadow:var(--shadow);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px}
 
-/* ---------- Home ---------- */
+/* Home */
 .hello{display:grid;gap:18px;margin-bottom:36px}
 @media (min-width:820px){.hello{grid-template-columns:1.3fr 1fr;align-items:end}}
 .hello h1{font-family:var(--f-word);font-weight:400;font-size:clamp(34px,6vw,56px);line-height:1.05;margin:0;letter-spacing:-.02em}
@@ -93,7 +93,7 @@ a{color:inherit}
 .bar .m{background:var(--good)} .bar .l{background:var(--hl)}
 .due{position:absolute;top:10px;right:10px;background:var(--hl);color:var(--hl-ink);font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px}
 
-/* ---------- Deck page ---------- */
+/* Deck page */
 .back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;color:var(--ink-soft);margin-bottom:14px}
 .deckhead{display:flex;gap:16px;align-items:center;margin-bottom:22px;flex-wrap:wrap}
 .deckhead .em{font-size:44px}
@@ -118,7 +118,7 @@ a{color:inherit}
 .g-m{color:var(--masc)} .g-f{color:var(--fem)} .g-pl,.g-mpl,.g-fpl{color:var(--plur)}
 .tag{font-family:var(--f-ui);font-size:12px;font-weight:600;padding:1px 7px;border-radius:99px;border:1.5px solid currentColor;margin-left:8px;vertical-align:3px;white-space:nowrap}
 
-/* ---------- Study ---------- */
+/* Study */
 .study{max-width:620px;margin:0 auto}
 .studybar{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .progress{flex:1;height:10px;background:var(--card);border-radius:99px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line-strong)}
@@ -157,7 +157,7 @@ a{color:inherit}
 .qcard .word{font-family:var(--f-word);font-size:clamp(28px,6vw,42px);line-height:1.15}
 .next{margin-top:14px}
 
-/* ---------- Done ---------- */
+/* Done */
 .done{text-align:center;max-width:520px;margin:30px auto 0}
 .done h1{font-family:var(--f-word);font-weight:400;font-size:clamp(38px,8vw,60px);margin:0 0 8px;line-height:1}
 .done .scrawl{font-family:var(--f-hand);font-size:30px;color:var(--margin);transform:rotate(-4deg);display:inline-block;margin-bottom:18px}
@@ -177,7 +177,7 @@ a{color:inherit}
   .card.flipped{transform:none} .card.flipped .face.front{visibility:hidden} .card.flipped .face.backside{transform:none}
 }
 
-/* ---------- v2: account, word of the day, profile, leaderboard, live game ---------- */
+/* Account and dashboard components */
 .nav{display:flex;gap:6px;flex-wrap:wrap;margin:-8px 0 26px}
 .nav a{text-decoration:none;font-weight:600;font-size:15px;padding:7px 14px;border-radius:99px;color:var(--ink-soft);background:transparent}
 .nav a[aria-current="page"]{background:var(--ink);color:var(--paper)}
@@ -246,7 +246,7 @@ a{color:inherit}
 .pod .p1{min-height:160px}
 .pod.first{min-height:170px;border-top:6px solid var(--hl)} .pod.second{min-height:135px;border-top:6px solid var(--line-strong)} .pod.third{min-height:110px;border-top:6px solid var(--margin)}
 
-/* ---------- website additions ---------- */
+/* Sharing, installation and small screens */
 .login-btn{border:0;background:var(--ink);color:var(--paper);border-radius:99px;padding:9px 16px;font-weight:700;text-decoration:none;white-space:nowrap}
 .auth{max-width:440px;margin:10px auto 0}
 .auth h1{font-family:var(--f-word);font-weight:400;font-size:clamp(32px,6vw,44px);margin:0 0 6px;line-height:1.05}
