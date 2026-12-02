@@ -29,6 +29,17 @@
   <noscript><p>Petites Fiches needs JavaScript turned on to run.</p></noscript>
   <p style="color:#5A6788">Loading your flashcards…</p>
 </main>
+<dialog class="name-dialog" id="name-dialog" aria-labelledby="name-title">
+  <form id="name-form">
+    <h2 id="name-title">What should we call you?</h2>
+    <label for="learner-name">Your name</label>
+    <input id="learner-name" name="learner-name" type="text" autocomplete="nickname" maxlength="40" required autofocus>
+    <div class="name-actions">
+      <button id="skip-name" class="cta alt" type="button">Skip</button>
+      <button class="cta" type="submit">Continue</button>
+    </div>
+  </form>
+</dialog>
 <script src="/config.js"></script>
 <script src="/app.js"></script>
 </body>
