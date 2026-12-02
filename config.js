@@ -1,16 +1,14 @@
 /*
- * Site settings — the only file you need to edit before launching.
- * Find both values in Supabase: Project Settings → API.
- * The "anon public" key is safe to put here: the database rules in
- * supabase/schema.sql decide what each visitor may read or write.
- * Never paste the "service_role" key into this file.
+ * Optional Supabase settings for the browser client.
+ * Use a publishable key or a legacy anon key from Project Settings.
+ * Database policies in schema.sql control access. Keep privileged keys private.
  */
 window.APP_CONFIG = {
   appName: "Petites Fiches",
   supabaseUrl: "https://YOUR-PROJECT-ID.supabase.co",
   supabaseAnonKey: "YOUR-ANON-PUBLIC-KEY",
-  // Turn on after enabling Google in Supabase → Authentication → Providers.
+  // Enable this after configuring the Google provider in Supabase Auth.
   googleSignIn: false,
-  // Shown on the privacy page.
+  // Contact address for the privacy notice.
   contactEmail: "hello@example.com"
 };

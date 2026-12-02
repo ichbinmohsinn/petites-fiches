@@ -1,6 +1,5 @@
-/* Petites Fiches — French vocabulary flashcards
- * Plain JavaScript, no build step. Data: /data/vocabulary.json
- * Accounts, sync, leaderboard and live games: Supabase (see supabase/schema.sql)
+/* Petites Fiches runs in the browser and loads its catalogue from /vocabulary.json.
+ * The optional Supabase integration uses the schema in schema.sql.
  */
 (function(){
 "use strict";
@@ -14,7 +13,7 @@ let CATS=[], CAT={}, CARDS=[], BYID={}, BYCAT={}, GROUPS=[];
 const DAY = 86400000, INTERVALS=[0,1,3,7,14,30], SESSION_SIZE = 12;
 const AVATARS=['🦊','🐼','🐸','🦉','🐯','🐨','🐙','🦄','🐝','🐧','🦁','🐢','🥐','🗼','🎨','⚽','🎸','🌻','🚲','🧀'];
 
-/* ================= state: device first, then account ================= */
+// Local progress and account sync
 const KEY='petites-fiches-v1';
 function fresh(){ return {cards:{},xp:0,streak:0,lastDay:null,today:{date:null,n:0},goal:20,dir:'fr',week:{key:null,xp:0},games:{played:0,won:0,lastCode:null},since:Date.now(),owner:null}; }
 function normalize(s){ const f=fresh(); s=Object.assign(f,s||{}); s.week=s.week||f.week; s.games=Object.assign(f.games,s.games||{}); s.today=s.today||f.today; s.cards=s.cards||{}; return s; }
@@ -75,7 +74,7 @@ async function initAuth(){
   if(!sb){ ACC.ready=true; return; }
   let handled=false;
   sb.auth.onAuthStateChange((event, session)=>{
-    setTimeout(async ()=>{ // run outside the auth callback, as Supabase recommends
+    setTimeout(async ()=>{ // Run async work after the auth callback returns.
       if(event==='PASSWORD_RECOVERY'){ location.hash='#/reset'; }
       if(event==='SIGNED_OUT'){ signedOut(); ACC.ready=true; render(); return; }
       if(session && session.user && session.user.id!==ACC.id && (event==='SIGNED_IN'||event==='INITIAL_SESSION')){
@@ -92,7 +91,7 @@ async function initAuth(){
 }
 function cleanUrl(){ if(location.search){ history.replaceState(null,'',location.pathname+location.hash); } }
 
-/* ================= helpers ================= */
+// DOM and study helpers
 const $=(sel,el=document)=>el.querySelector(sel);
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const gClass=g=>g?('g-'+g.replace(/[\s/]/g,'')):'';
@@ -114,7 +113,7 @@ function weekKey(){ const d=new Date(); const day=(d.getDay()+6)%7; d.setHours(0
 function firstName(){ return (ACC.name||'').trim().split(/\s+/)[0]||''; }
 function avatar(emoji, cls='avatar'){ return `<span class="${cls}" aria-hidden="true">${esc(emoji||'🙂')}</span>`; }
 
-/* ================= speech ================= */
+// French audio
 let frVoice=null;
 function pickVoice(){ if(!('speechSynthesis' in window)) return; const v=speechSynthesis.getVoices();
   frVoice=v.find(x=>/^fr[-_]FR/i.test(x.lang)&&/google|amélie|thomas|audrey|natural/i.test(x.name))||v.find(x=>/^fr[-_]FR/i.test(x.lang))||v.find(x=>/^fr/i.test(x.lang))||null; }
@@ -126,7 +125,7 @@ function speak(text){
 }
 let toastT; function toast(msg){ let t=$('.toast'); if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t);} t.textContent=msg; clearTimeout(toastT); toastT=setTimeout(()=>t.remove(),2600); }
 
-/* ================= spaced repetition ================= */
+// Study scheduling
 function addXp(n){ S.xp+=n; const wk=weekKey(); if(S.week.key!==wk) S.week={key:wk,xp:0}; S.week.xp+=n; }
 function touchDay(){ const t=todayStr(); if(S.today.date!==t){ const y=dayStr(Date.now()-DAY); S.streak=(S.lastDay===y)? S.streak+1 : 1; S.lastDay=t; S.today={date:t,n:0}; } }
 function grade(id, good){
@@ -152,7 +151,7 @@ function wordOfDay(){
   return pool[Math.abs(h)%pool.length];
 }
 
-/* ================= router & chrome ================= */
+// Routing and navigation
 function route(){ const h=location.hash.replace(/^#\/?/,'').split('/'); return {name:h[0]||'home',arg:h[1],arg2:h[2]}; }
 window.addEventListener('hashchange',render);
 let session=null, keyHandler=null, cleanup=[];
@@ -183,7 +182,7 @@ function bindTop(){
 }
 async function shareApp(){
   const data={title:APP, text:'Learn French vocabulary with me on '+APP+' 🇫🇷', url:location.origin+'/'};
-  try{ if(navigator.share){ await navigator.share(data); return; } await navigator.clipboard.writeText(data.url); toast('Link copied — paste it to your friends'); }catch(e){}
+  try{ if(navigator.share){ await navigator.share(data); return; } await navigator.clipboard.writeText(data.url); toast('App link copied'); }catch(e){}
 }
 function gate(title, text){
   try{ sessionStorage.setItem('pf-next', location.hash); }catch(e){}
@@ -210,9 +209,9 @@ function render(){
   renderHome();
 }
 
-/* ================= AUTH PAGES ================= */
+// Account screens
 function authShell(title, lead, body, alt){
-  if(!sb){ $('#app').innerHTML=topbar()+`<div class="auth"><div class="panel"><h2>Accounts aren't switched on yet</h2><p>Add your Supabase details to <b>assets/config.js</b> to turn on sign-up and log-in. Everything else works without them.</p><a class="cta" href="#/">Back to the decks</a></div></div>`; bindTop(); return false; }
+  if(!sb){ $('#app').innerHTML=topbar()+`<div class="auth"><div class="panel"><h2>Accounts aren't switched on yet</h2><p>Guest study is available. Accounts require a Supabase connection.</p><a class="cta" href="#/">Back to the decks</a></div></div>`; bindTop(); return false; }
   $('#app').innerHTML = topbar() + `<div class="auth"><h1>${title}</h1><p class="lead">${lead}</p><div class="panel">${body}</div>${alt?`<p class="alt-link">${alt}</p>`:''}</div>`;
   bindTop(); return true;
 }
@@ -221,7 +220,7 @@ function bindGoogle(){ const g=$('#googleBtn'); if(g) g.onclick=async()=>{ const
 function friendlyAuthError(e){
   const m=(e&&e.message||'').toLowerCase();
   if(m.includes('invalid login')) return 'That email and password don’t match. Check both, or reset your password.';
-  if(m.includes('not confirmed')) return 'Confirm your email first — open the link we sent to your inbox.';
+  if(m.includes('not confirmed')) return 'Open the confirmation link in your email before logging in.';
   if(m.includes('already registered')||m.includes('already been registered')) return 'An account with this email already exists. Log in instead.';
   if(m.includes('password')&&m.includes('least')) return 'Use a password with at least 8 characters.';
   if(m.includes('rate')||m.includes('seconds')) return 'Too many attempts. Wait a minute and try again.';
@@ -262,7 +261,7 @@ function renderSignup(){
     const {data,error}=await sb.auth.signUp({email, password:pw, options:{data:{display_name:name}, emailRedirectTo:location.origin+'/'}});
     go.disabled=false;
     if(error){ $('#aErr').textContent=friendlyAuthError(error); return; }
-    if(data && data.session){ return; } // signed in straight away (email confirmation off)
+    if(data && data.session){ return; } // A session is returned immediately when email confirmation is disabled.
     $('#f').innerHTML=`<p style="font-size:17px;color:var(--ink);margin:0 0 8px"><b>Check your inbox.</b></p><p>We sent a confirmation link to <b>${esc(email)}</b>. Open it on this device to finish creating your account.</p><a class="cta alt" href="#/">Keep studying meanwhile</a>`;
   };
 }
@@ -285,7 +284,7 @@ function renderReset(){
     else { $('#aOk').textContent='Password saved.'; setTimeout(()=>location.hash='#/',900); } };
 }
 
-/* ================= HOME ================= */
+// Home
 function renderHome(){
   const due=allDue().length, n=todayCount(), pct=Math.min(100,Math.round(n/S.goal*100));
   const learnedAll=globalStats().learned;
@@ -293,7 +292,7 @@ function renderHome(){
   const nm=firstName();
   const greet = n>=S.goal ? (nm?`Bravo, ${esc(nm)} !`:'Objectif atteint !') : (nm? `${hello}, ${esc(nm)} !` : `${hello} !`);
   const sub = learnedAll ? `You've learned ${learnedAll} of ${CARDS.length} words. Pick a deck, or clear the cards waiting for review.`
-                         : `${CARDS.length} everyday French words in ${CATS.length} themed decks, with audio. Start anywhere — each word comes back just before you'd forget it.`;
+                         : `${CARDS.length} everyday French words in ${CATS.length} themed decks, with audio. Choose a deck to study and review cards as they become due.`;
   const banner = (!ACC.id && sb && ACC.ready) ? `<div class="banner">You're studying as a guest, so progress stays on this device. <a href="#/signup">Create a free account</a> to save it everywhere, join the leaderboard and play live with friends.</div>` : '';
   const nx=CATS.find(k=>BYCAT[k.id].some(x=>!S.cards[x.id]))||CATS[0];
   const w=wordOfDay();
@@ -344,7 +343,7 @@ function itemRow(c,showCat){
 }
 function bindSay(root){ root.querySelectorAll('[data-say]').forEach(b=>b.onclick=e=>{e.stopPropagation();e.preventDefault();speak(b.dataset.say);}); }
 
-/* ================= DECK ================= */
+// Deck view
 function renderDeck(cid){
   const c=CAT[cid], st=catStats(cid), list=BYCAT[cid];
   const hasG=list.some(x=>x.g);
@@ -354,7 +353,7 @@ function renderDeck(cid){
       <p>${st.total} words · ${st.learned} learned · ${st.mastered} mastered${st.due?` · ${st.due} waiting for review`:''}</p></div></div>
     <div class="modes">
       <a class="mode" href="#/study/${cid}/cards"><span class="ic" aria-hidden="true">🃏</span><span><b>Flashcards</b><span>Flip, listen, and rate yourself</span></span></a>
-      <a class="mode" href="#/study/${cid}/quiz"><span class="ic" aria-hidden="true">🎯</span><span><b>Quiz</b><span>Pick the right meaning out of four</span></span></a>
+      <a class="mode" href="#/study/${cid}/quiz"><span class="ic" aria-hidden="true">🎯</span><span><b>Quiz</b><span>Choose the correct translation</span></span></a>
       <a class="mode" href="#/live/${cid}"><span class="ic" aria-hidden="true">🎮</span><span><b>Play live</b><span>Challenge friends on this deck</span></span></a>
     </div>
     ${hasG?`<p class="legend"><span><i style="background:var(--masc)"></i>masculine</span><span><i style="background:var(--fem)"></i>feminine</span><span><i style="background:var(--plur)"></i>plural</span></p>`:''}
@@ -362,7 +361,7 @@ function renderDeck(cid){
   bindTop(); bindSay($('#app'));
 }
 
-/* ================= STUDY ================= */
+// Study sessions
 function startStudy(cid, mode){
   const pool = cid==='all' ? allDue() : (BYCAT[cid]||[]);
   if(!pool.length){ location.hash='#/'; return; }
@@ -447,7 +446,7 @@ function renderQuiz(c){
       ${prompt}<div style="margin-top:12px"><button class="say" id="sayBtn" aria-label="Hear it">🔊</button></div></div>
     <div class="opts">${options.map((o,i)=>`<button class="opt" data-id="${o.id}"><span class="k">${i+1}</span><span class="${toFr?gClass(o.g):''}" ${toFr?'style="font-family:var(--f-word);font-weight:400"':''}>${esc(key(o))}</span></button>`).join('')}</div>
     <div id="after"></div>
-    <p class="kbd">Press 1–4 to answer · Enter for next · S hear it</p>`);
+    <p class="kbd">Press 1 to 4 to answer, Enter to continue, or S to hear the word</p>`);
   bindTop(); bindDir();
   $('#sayBtn').onclick=()=>speak(c.fr);
   if(!toFr) setTimeout(()=>speak(c.fr),250);
@@ -486,7 +485,7 @@ function renderDone(){
     <div class="btns">
       ${s.cid==='all'?'':`<a class="cta" href="#/study/${s.cid}/${s.mode}" id="again2">Study 12 more</a>`}
       ${s.cid==='all'?'':`<a class="cta alt" href="#/study/${s.cid}/${s.mode==='quiz'?'cards':'quiz'}">Switch to ${s.mode==='quiz'?'flashcards':'quiz'}</a>`}
-      ${!ACC.id&&sb?`<a class="cta alt" href="#/signup">Save this progress — create a free account</a>`:''}
+      ${!ACC.id&&sb?`<a class="cta alt" href="#/signup">Create an account to save your progress</a>`:''}
       <a class="back" style="justify-content:center;margin-top:6px" href="#/">Back to all decks</a>
     </div></section>`;
   bindTop();
@@ -494,7 +493,7 @@ function renderDone(){
   if(acc>=70) confetti();
 }
 
-/* ================= PROFILE ================= */
+// Profile settings
 function renderProfile(){
   if(!ACC.ready){ $('#app').innerHTML=topbar('profile')+`<div class="empty"><p>Loading your profile…</p></div>`; bindTop(); return; }
   if(!ACC.id) return gate('Your profile','Create a free account to keep your progress on every device, set a name and avatar, and see your stats.');
@@ -545,7 +544,7 @@ function renderProfile(){
     await sb.auth.signOut(); signedOut(); location.hash='#/'; toast('Your account has been deleted'); };
 }
 
-/* ================= LEADERBOARD ================= */
+// Leaderboard
 function renderLeaders(tab){
   if(!sb) return gate('Leaderboard','Accounts are not switched on for this site yet.');
   if(!ACC.ready){ $('#app').innerHTML=topbar('leaders')+`<div class="empty"><p>Loading…</p></div>`; bindTop(); return; }
@@ -577,13 +576,13 @@ function renderLeaders(tab){
   const iv=setInterval(load, 30000); cleanup.push(()=>clearInterval(iv));
 }
 
-/* ================= LIVE GAME ================= */
+// Live games
 const CODE_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const SHAPES=['▲','◆','●','■'];
 function renderLive(joinCode){
   if(!sb) return gate('Play live','Accounts are not switched on for this site yet.');
   if(!ACC.ready){ $('#app').innerHTML=topbar('live')+`<div class="empty"><p>Loading…</p></div>`; bindTop(); return; }
-  if(!ACC.id) return gate('Play live with friends','Create a free account to host or join a live quiz. It takes 30 seconds.');
+  if(!ACC.id) return gate('Play live with friends','Create an account to host or join a live quiz.');
   const pre = route().arg && CAT[route().arg] ? route().arg : 'greetings';
   $('#app').innerHTML = topbar('live') + `
     <div class="deckhead"><span class="em" aria-hidden="true">🎮</span><div><h1>Play live</h1><p>Race your friends on the same questions. Faster right answers score more.</p></div></div>
@@ -615,7 +614,7 @@ async function hostGame(){
       if(r.error){ break; }
       location.hash='#/game/'+code; return;
     }
-    if(error.code!=='23505') break; // 23505 = code already taken, try another
+    if(error.code!=='23505') break; // Retry only when the room code is already in use.
   }
   btn.disabled=false; $('#hErr').textContent='Could not create the game. Check your connection and try again.';
 }
@@ -659,7 +658,7 @@ function renderGame(code){
     .on('postgres_changes',{event:'*',schema:'public',table:'games',filter:'code=eq.'+code},refetch)
     .on('postgres_changes',{event:'*',schema:'public',table:'game_players',filter:'game_code=eq.'+code},refetch)
     .subscribe();
-  const poll=setInterval(refetch, 2500); // safety net if live updates are slow
+  const poll=setInterval(refetch, 2500); // Poll as a fallback if Realtime updates are delayed.
   cleanup.push(()=>{ sb.removeChannel(ch); clearInterval(poll); clearTimeout(G.timer); clearInterval(G.tick); });
   refetch();
 
@@ -755,7 +754,6 @@ function renderGame(code){
       const nb=$('#nextQ'); if(nb){ nb.onclick=()=>{ nb.disabled=true; hostNext(); }; keyHandler=e=>{ if(e.key==='Enter'&&!nb.disabled){ nb.disabled=true; hostNext(); } }; }
       return;
     }
-    // final results
     const won = ranking[0]&&ranking[0][0]===ACC.id&&ranking[0][1]>0;
     const myScore=(g.scores||{})[ACC.id]||0;
     if(!G.counted && S.games.lastCode!==code){ G.counted=true; S.games.lastCode=code; S.games.played++; if(won) S.games.won++; addXp(Math.round(myScore/50)); touchDay(); save(); flushNow(); }
@@ -769,7 +767,7 @@ function renderGame(code){
   }
 }
 
-/* ================= celebration ================= */
+// Session animation
 let stopConfetti=false;
 function confetti(){
   stopConfetti=false;
@@ -781,7 +779,7 @@ function confetti(){
     if(++t<150 && !stopConfetti) requestAnimationFrame(tick); else ctx.clearRect(0,0,W,H); })();
 }
 
-/* ================= boot ================= */
+// Application startup
 async function boot(){
   try{
     const res=await fetch('/vocabulary.json',{cache:'no-cache'});

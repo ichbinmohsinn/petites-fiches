@@ -1,10 +1,7 @@
--- =====================================================================
--- Petites Fiches — Supabase schema
--- Run this once in Supabase: Dashboard → SQL Editor → New query → paste → Run.
--- Safe to re-run: it uses "if not exists" / "create or replace" where it can.
--- =====================================================================
+-- Supabase schema for the account and multiplayer prototype.
+-- Apply in SQL Editor on a test project.
 
--- ---------- 1. Profiles (one per user, public for the leaderboard) ----------
+-- Profiles. Signed-in players can read profile data for the leaderboard.
 create table if not exists public.profiles (
   id            uuid primary key references auth.users(id) on delete cascade,
   display_name  text not null check (char_length(display_name) between 1 and 30),
@@ -58,7 +55,7 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
--- ---------- 2. Study progress (private to each user) ----------
+-- Study progress is private to the account owner.
 create table if not exists public.progress (
   user_id     uuid primary key references auth.users(id) on delete cascade,
   data        jsonb not null default '{}'::jsonb,
@@ -80,7 +77,7 @@ create policy "Users update their own progress"
   on public.progress for update to authenticated
   using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
--- ---------- 3. Live games ----------
+-- Live game rooms and answers.
 create table if not exists public.games (
   code        text primary key check (code ~ '^[A-Z0-9]{4}$'),
   host        uuid not null references auth.users(id) on delete cascade,
@@ -145,14 +142,14 @@ do $$ begin
   begin alter publication supabase_realtime add table public.game_players; exception when duplicate_object then null; end;
 end $$;
 
--- Remove games older than 2 days (called by the app when someone hosts a game).
+-- Game creation triggers cleanup of rooms older than two days.
 create or replace function public.cleanup_old_games()
 returns void language sql security definer set search_path = public as $$
   delete from public.games where created_at < now() - interval '2 days';
 $$;
 grant execute on function public.cleanup_old_games() to authenticated;
 
--- ---------- 4. Let users delete their own account ----------
+-- Account deletion for the current user.
 create or replace function public.delete_my_account()
 returns void language plpgsql security definer set search_path = public, auth as $$
 begin
