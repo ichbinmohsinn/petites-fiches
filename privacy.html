@@ -6,27 +6,43 @@
 <title>Petites Fiches | Privacy Notice</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Young+Serif&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/app.css">
+<script>try{var th=localStorage.getItem('petites-fiches-v1-theme');if(th)document.documentElement.dataset.theme=th;}catch(e){}</script>
 </head>
 <body>
-<main class="wrap" style="max-width:720px">
-<p><a class="back" href="/">← Back to the app</a></p>
-<h1 style="font-family:var(--f-word);font-weight:400">Privacy notice</h1>
-<p><em>Last updated: <span id="upd">September 2026</span>.</em></p>
+<main class="wrap privacy-page">
+  <header class="privacy-header">
+    <a class="brand" href="/" aria-label="Petites Fiches home">
+      <span class="brand-mark" aria-hidden="true"></span>
+    </a>
+    <a class="back" href="/">← Back to the decks</a>
+  </header>
 
-<h2>Study progress</h2>
-<p>Petites Fiches saves your study progress and display preferences in your browser. You can clear this data through your browser settings.</p>
+  <article class="privacy-notice" aria-labelledby="privacy-title">
+    <header class="privacy-intro">
+      <p class="privacy-date">Updated <time datetime="2026-12-03">3 December 2026</time></p>
+      <h1 id="privacy-title">Privacy notice</h1>
+      <p>You can study French on Petites Fiches without an account. Your study progress stays in the browser you use to practise.</p>
+    </header>
 
-<h2>Site hosting</h2>
-<p>Vercel hosts the website. The app loads its fonts from Google Fonts.</p>
+    <section>
+      <h2>What your browser saves</h2>
+      <p>The app uses browser storage to remember your card reviews, points, streak, unlocked levels and display preferences. Your progress is tied to that browser profile. To remove it, clear the site data for Petites Fiches in your browser settings.</p>
+    </section>
 
-<h2>Contact</h2>
-<p>Questions? Email <a id="mail" href="mailto:hello@example.com">hello@example.com</a>.</p>
+    <section>
+      <h2>Services the site uses</h2>
+      <p>Vercel hosts the site and handles requests for its pages and files. Your browser also requests the site’s fonts from Google Fonts. Flashcard audio uses your browser’s text to speech feature to read the French vocabulary aloud.</p>
+    </section>
+
+    <section class="privacy-contact">
+      <h2>Questions about privacy?</h2>
+      <p>You can reach me at <a href="mailto:mohsinrazakazmi14@gmail.com">mohsinrazakazmi14@gmail.com</a>. If you contact me, I use your email address and message to reply.</p>
+    </section>
+  </article>
 </main>
-<script src="/config.js"></script>
-<script>
-  (function(){ var c=window.APP_CONFIG||{}; if(c.contactEmail){ var m=document.getElementById('mail'); m.href='mailto:'+c.contactEmail; m.textContent=c.contactEmail; }
-  if(c.appName){ document.title=c.appName+' | Privacy Notice'; } })();
-</script>
 </body>
 </html>
