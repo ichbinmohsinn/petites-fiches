@@ -5,7 +5,8 @@
 const CFG = window.APP_CONFIG || {};
 const APP = CFG.appName || 'Petites Fiches';
 
-let CATS=[], CAT={}, CARDS=[], BYID={}, BYCAT={}, GROUPS=[];
+let CATS=[], CAT={}, CARDS=[], BYID={}, BYCAT={}, BYLEVEL={};
+const LEVELS=['A1','A2','B1','B2'];
 const DAY = 86400000, INTERVALS=[0,1,3,7,14,30], SESSION_SIZE = 12;
 
 // Local study progress
@@ -24,12 +25,34 @@ const gClass=g=>g?('g-'+g.replace(/[\s/]/g,'')):'';
 const G_LABEL={m:'masc.',f:'fém.','m/f':'m / f',pl:'plural','m pl':'masc. pl.','f pl':'fém. pl.'};
 function gTag(g){ return g? `<span class="tag ${gClass(g)}">${G_LABEL[g]||g}</span>` : ''; }
 function box(id){ return (S.cards[id]||{}).b||0; }
+function hasLearned(id){
+  const card=S.cards[id];
+  return !!card && (card.learned ?? (card.b>=1));
+}
+function levelStats(level){
+  const cards=BYLEVEL[level];
+  return { learned:cards.filter(c=>hasLearned(c.id)).length, total:cards.length };
+}
+function unlocked(level){
+  const index=LEVELS.indexOf(level);
+  return index>=0 && index<=(S.unlockedLevel||0);
+}
+function advanceLevels(){
+  let index=S.unlockedLevel||0;
+  while(index<LEVELS.length-1 && BYLEVEL[LEVELS[index]].length &&
+    BYLEVEL[LEVELS[index]].every(c=>hasLearned(c.id))) index++;
+  S.unlockedLevel=index;
+}
+function levelLink(level){ return level==='A1' ? '#/' : '#/level/'+level.toLowerCase(); }
 function isDue(id,now=Date.now()){ const s=S.cards[id]; return s && s.d<=now; }
 function catStats(cid){ const list=BYCAT[cid]; let learned=0,mastered=0,due=0; const now=Date.now();
-  list.forEach(c=>{const b=box(c.id); if(b>=1)learned++; if(b>=4)mastered++; if(isDue(c.id,now))due++;});
+  list.forEach(c=>{const b=box(c.id); if(hasLearned(c.id))learned++; if(b>=4)mastered++; if(isDue(c.id,now))due++;});
   return {total:list.length,learned,mastered,due}; }
-function globalStats(){ let learned=0,mastered=0; for(const c of CARDS){const b=box(c.id); if(b>=1)learned++; if(b>=4)mastered++;} return {learned,mastered}; }
-function allDue(){ const now=Date.now(); return CARDS.filter(c=>isDue(c.id,now)); }
+function allDue(level){
+  const now=Date.now();
+  const pool=level ? BYLEVEL[level] : CARDS.filter(c=>unlocked(c.level));
+  return pool.filter(c=>isDue(c.id,now));
+}
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function dayStr(ts){ const d=new Date(ts); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 const todayStr=()=>dayStr(Date.now());
@@ -54,10 +77,13 @@ function addXp(n){ S.xp+=n; const wk=weekKey(); if(S.week.key!==wk) S.week={key:
 function touchDay(){ const t=todayStr(); if(S.today.date!==t){ const y=dayStr(Date.now()-DAY); S.streak=(S.lastDay===y)? S.streak+1 : 1; S.lastDay=t; S.today={date:t,n:0}; } }
 function grade(id, good){
   const now=Date.now(); const s=S.cards[id]||{b:0,d:now,n:0};
+  s.learned=hasLearned(id)||good;
   s.n=(s.n||0)+1;
   if(good){ s.b=Math.min(s.b+1,5); s.d=now+INTERVALS[s.b]*DAY; addXp(10); }
   else { s.b=Math.max(1,s.b-1); s.d=now+10*60*1000; addXp(2); }
-  S.cards[id]=s; touchDay(); S.today.n++; save();
+  S.cards[id]=s; touchDay(); S.today.n++;
+  if(good) advanceLevels();
+  save();
 }
 function buildSession(pool){
   const now=Date.now();
@@ -68,9 +94,10 @@ function buildSession(pool){
   if(!pick.length) pick=pool.slice().sort((a,b)=>box(a.id)-box(b.id)||S.cards[a.id].d-S.cards[b.id].d).slice(0,SESSION_SIZE);
   return shuffle(pick).map(c=>c.id);
 }
-function wordOfDay(){
+function wordOfDay(cards){
   const skip=new Set(['countries','nationalities','numbers','culture','quantities']);
-  const pool=CARDS.filter(c=>!skip.has(c.cat)&&(c.t==='noun'||c.t==='verb'||(!c.t && c.fr.length<26)));
+  const choices=cards.filter(c=>!skip.has(c.cat)&&(c.t==='noun'||c.t==='verb'||(!c.t && c.fr.length<26)));
+  const pool=choices.length ? choices : cards;
   let h=2166136261; for(const ch of todayStr()){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619); }
   return pool[Math.abs(h)%pool.length];
 }
@@ -81,9 +108,9 @@ window.addEventListener('hashchange',render);
 let session=null, keyHandler=null;
 document.addEventListener('keydown',e=>{ if(keyHandler) keyHandler(e); });
 
-function topbar(){
+function topbar(level){
   return `<header class="top">
-    <a class="brand" href="#/" aria-label="${esc(APP)} home"><b>${esc(APP)}</b><span>A1</span></a>
+    <a class="brand" href="#/" aria-label="${esc(APP)} home"><b>${esc(APP)}</b>${level ? `<span>${level}</span>` : ''}</a>
     <div class="spacer"></div>
     <span class="pill" title="Days in a row">🔥 ${currentStreak()}</span>
     <span class="pill" title="Points earned">⭐ ${S.xp}</span>
@@ -103,29 +130,72 @@ function render(){
   keyHandler=null; stopConfetti=true;
   if(!CARDS.length) return;
   const r=route(); window.scrollTo(0,0);
-  if(r.name==='deck'&&CAT[r.arg]) return renderDeck(r.arg);
-  if(r.name==='study') return startStudy(r.arg, r.arg2||'cards');
+  if(r.name==='level'){
+    const level=r.arg?.toUpperCase();
+    if(LEVELS.includes(level)) return renderHome(level);
+  }
+  if((r.name==='deck'||r.name==='study') && Object.hasOwn(CAT,r.arg)){
+    const deck=CAT[r.arg];
+    if(!unlocked(deck.level)){
+      history.replaceState(null,'',levelLink(deck.level));
+      return renderHome(deck.level);
+    }
+    return r.name==='deck' ? renderDeck(deck.id) : startStudy(deck.id,r.arg2||'cards',deck.level);
+  }
+  if(r.name==='study' && r.arg==='all'){
+    const level=r.arg2?.toUpperCase();
+    if(!LEVELS.includes(level)) return startStudy('all','cards');
+    if(unlocked(level)) return startStudy('all','cards',level);
+    history.replaceState(null,'',levelLink(level));
+    return renderHome(level);
+  }
   if(r.name!=='home') history.replaceState(null,'','#/');
-  renderHome();
+  renderHome('A1');
+}
+
+function levelNav(current){
+  return `<nav class="levels" aria-label="Vocabulary levels">${LEVELS.map(level=>{
+    const {learned,total}=levelStats(level);
+    const status=!unlocked(level) ? 'Locked' : learned===total ? 'Complete' : `${learned} / ${total}`;
+    return `<a href="${levelLink(level)}"${level===current?' aria-current="page"':''}>
+      <b>${level}</b><span>${status}</span>
+    </a>`;
+  }).join('')}</nav>`;
 }
 
 // Home
-function renderHome(){
-  const due=allDue().length, n=todayCount(), pct=Math.min(100,Math.round(n/S.goal*100));
-  const learnedAll=globalStats().learned;
+function renderHome(level){
+  const index=LEVELS.indexOf(level);
+  if(!unlocked(level)){
+    const previous=LEVELS[index-1], firstOpen=LEVELS[S.unlockedLevel||0];
+    $('#app').innerHTML=topbar()+levelNav(level)+`
+      <section class="panel level-locked">
+        <h1>${level} is locked</h1>
+        <p>Recall every card in ${previous} correctly at least once to unlock ${level}.</p>
+        <a class="cta" href="${levelLink(firstOpen)}">Study ${firstOpen}</a>
+      </section>`+footer();
+    bindTop();
+    return;
+  }
+  const cards=BYLEVEL[level], decks=CATS.filter(c=>c.level===level);
+  const {learned,total}=levelStats(level);
+  const next=LEVELS[index+1];
+  const due=allDue(level).length, n=todayCount(), pct=Math.min(100,Math.round(n/S.goal*100));
   const hour=new Date().getHours(); const hello = hour>=18||hour<4 ? 'Bonsoir' : 'Bonjour';
   const greet = n>=S.goal ? 'Objectif atteint !' : `${hello} !`;
-  const sub = learnedAll ? `You've learned ${learnedAll} of ${CARDS.length} words. Pick a deck, or clear the cards waiting for review.`
-                         : `${CARDS.length} everyday French words in ${CATS.length} themed decks, with audio. Choose a deck to study and review cards as they become due.`;
-  const nx=CATS.find(k=>BYCAT[k.id].some(x=>!S.cards[x.id]))||CATS[0];
-  const w=wordOfDay();
-  let html = topbar() + `
+  const nx=decks.find(k=>BYCAT[k.id].some(x=>!hasLearned(x.id)))||decks[0];
+  const w=wordOfDay(cards);
+  let html = topbar(level) + levelNav(level) + `
   <section class="hello">
-    <div><h1>${greet}</h1><p>${sub}</p></div>
+    <div><h1>${greet}</h1><p>${level} · ${learned} of ${total} cards learned.</p>
+      ${next && unlocked(next) ? `<p><a href="${levelLink(next)}">Continue to ${next}</a></p>` :
+        next ? `<p>Learn all ${level} cards to unlock ${next}.</p>` : ''}
+    </div>
     <div class="today">
       <div class="row"><span class="big">${n} / ${S.goal}</span><small>cards today</small></div>
       <div class="goal" role="progressbar" aria-label="Daily goal" aria-valuemin="0" aria-valuemax="${S.goal}" aria-valuenow="${n}"><i style="width:${pct}%"></i></div>
-      ${due? `<a class="cta alt" href="#/study/all/cards">Review ${due} waiting card${due>1?'s':''}</a>` : `<a class="cta" href="#/study/${nx.id}/cards">${learnedAll?'Learn new words: ':'Start with '}${esc(nx.name)}</a>`}
+      <a class="cta" href="#/study/${nx.id}/cards">${learned===total?'Practise': 'Study'} ${esc(nx.name)}</a>
+      ${due? `<a class="cta alt level-review" href="#/study/all/${level.toLowerCase()}">Review ${due} waiting card${due>1?'s':''}</a>` : ''}
     </div>
   </section>
   <section class="wotd" aria-label="Word of the day">
@@ -137,14 +207,14 @@ function renderHome(){
   </section>
   <label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Search a word in French or English" aria-label="Search words"></label>
   <div class="results" id="results" hidden></div>`;
-  GROUPS.forEach(g=>{
+  [...new Set(decks.map(c=>c.group))].forEach(g=>{
     html+=`<section class="group"><h2>${esc(g)}</h2><div class="grid">`;
-    CATS.filter(c=>c.group===g).forEach(c=>{
+    decks.filter(c=>c.group===g).forEach(c=>{
       const st=catStats(c.id), m=st.mastered/st.total*100, l=(st.learned-st.mastered)/st.total*100;
       html+=`<a class="fiche" href="#/deck/${c.id}">
         ${st.due?`<span class="due" title="Cards waiting for review">${st.due}</span>`:''}
         <span class="em" aria-hidden="true">${c.emoji}</span><span class="nm">${esc(c.name)}</span>
-        <span class="ct">${st.learned? `${st.learned} of ${st.total} learned` : `${st.total} words`}</span>
+        <span class="ct">${st.learned? `${st.learned} of ${st.total} learned` : `${st.total} cards`}</span>
         <span class="bar" aria-hidden="true"><i class="m" style="width:${m}%"></i><i class="l" style="width:${l}%"></i></span></a>`;
     });
     html+=`</div></section>`;
@@ -154,7 +224,7 @@ function renderHome(){
   const q=$('#q'), res=$('#results');
   q.oninput=()=>{ const v=q.value.trim(); if(v.length<2){res.hidden=true;return;}
     const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-    const nv=norm(v); const hits=CARDS.filter(c=>norm(c.fr).includes(nv)||norm(c.en).includes(nv)).slice(0,12);
+    const nv=norm(v); const hits=cards.filter(c=>norm(c.fr).includes(nv)||norm(c.en).includes(nv)).slice(0,12);
     res.hidden=false; res.innerHTML = hits.length? `<div class="list">${hits.map(c=>itemRow(c,true)).join('')}</div>` : `<div class="empty"><p>No word matches “${esc(v)}”. Try the English meaning or a shorter spelling.</p></div>`;
     bindSay(res); };
 }
@@ -170,10 +240,10 @@ function bindSay(root){ root.querySelectorAll('[data-say]').forEach(b=>b.onclick
 function renderDeck(cid){
   const c=CAT[cid], st=catStats(cid), list=BYCAT[cid];
   const hasG=list.some(x=>x.g);
-  $('#app').innerHTML = topbar() + `
-    <a class="back" href="#/">← All decks</a>
+  $('#app').innerHTML = topbar(c.level) + `
+    <a class="back" href="${levelLink(c.level)}">← ${c.level} decks</a>
     <div class="deckhead"><span class="em" aria-hidden="true">${c.emoji}</span><div><h1>${esc(c.name)}</h1>
-      <p>${st.total} words · ${st.learned} learned · ${st.mastered} mastered${st.due?` · ${st.due} waiting for review`:''}</p></div></div>
+      <p>${st.total} cards · ${st.learned} learned · ${st.mastered} mastered${st.due?` · ${st.due} waiting for review`:''}</p></div></div>
     <div class="modes">
       <a class="mode" href="#/study/${cid}/cards"><span class="ic" aria-hidden="true">🃏</span><span><b>Flashcards</b><span>Flip, listen, and rate yourself</span></span></a>
       <a class="mode" href="#/study/${cid}/quiz"><span class="ic" aria-hidden="true">🎯</span><span><b>Quiz</b><span>Choose the correct translation</span></span></a>
@@ -184,18 +254,18 @@ function renderDeck(cid){
 }
 
 // Study sessions
-function startStudy(cid, mode){
-  const pool = cid==='all' ? allDue() : (BYCAT[cid]||[]);
-  if(!pool.length){ location.hash='#/'; return; }
+function startStudy(cid, mode, level){
+  const pool = cid==='all' ? allDue(level) : BYCAT[cid];
+  if(!pool.length){ location.hash=levelLink(level||'A1'); return; }
   const ids = cid==='all' ? shuffle(pool.map(c=>c.id)).slice(0,20) : buildSession(pool);
-  session={cid,mode,ids,i:0,pool,right:0,wrong:0,requeued:new Set(),xp0:S.xp,newLearned:0};
+  session={cid,mode,level,ids,i:0,right:0,wrong:0,requeued:new Set(),xp0:S.xp,newLearned:0,levelAtStart:S.unlockedLevel||0};
   renderCard();
 }
 function studyShell(inner){
   const s=session, pct=Math.round(s.i/s.ids.length*100);
   const title = s.cid==='all' ? 'Review' : CAT[s.cid].name;
-  return topbar()+`<div class="study">
-    <a class="back" href="${s.cid==='all'?'#/':'#/deck/'+s.cid}">← ${esc(title)}</a>
+  return topbar(s.level)+`<div class="study">
+    <a class="back" href="${s.cid==='all'?levelLink(s.level||'A1'):'#/deck/'+s.cid}">← ${esc(title)}</a>
     <div class="studybar">
       <div class="progress" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="${s.ids.length}" aria-valuenow="${s.i}"><i style="width:${pct}%"></i></div>
       <div class="toggle" role="group" aria-label="Card direction">
@@ -238,7 +308,7 @@ function renderCard(){
     }
   }
   function answer(good){
-    if(!S.cards[c.id]) s.newLearned++;
+    if(good && !hasLearned(c.id)) s.newLearned++;
     grade(c.id,good); good? s.right++ : s.wrong++;
     if(!good) requeue(s,c);
     s.i++; renderCard();
@@ -253,7 +323,7 @@ function renderCard(){
 function makeOptions(c, toFr){
   const key = x=> toFr? x.fr : x.en;
   const sameCat=(BYCAT[c.cat]||[]).filter(x=>x.id!==c.id && key(x)!==key(c));
-  const pool = sameCat.length>=3 ? sameCat : sameCat.concat(CARDS.filter(x=>x.cat!==c.cat && x.t===c.t && key(x)!==key(c)));
+  const pool = sameCat.length>=3 ? sameCat : sameCat.concat(BYLEVEL[c.level].filter(x=>x.cat!==c.cat && x.t===c.t && key(x)!==key(c)));
   const seen=new Set([key(c)]); const distract=[];
   for(const x of shuffle(pool)){ if(!seen.has(key(x))){seen.add(key(x));distract.push(x);} if(distract.length===3)break; }
   return shuffle([c,...distract]);
@@ -279,7 +349,7 @@ function renderQuiz(c){
     const good = btn.dataset.id===c.id;
     btns.forEach(b=>{ b.disabled=true; if(b.dataset.id===c.id) b.classList.add('right'); });
     if(!good) btn.classList.add('wrong');
-    if(!S.cards[c.id]) s.newLearned++;
+    if(good && !hasLearned(c.id)) s.newLearned++;
     grade(c.id,good); good? s.right++ : s.wrong++;
     if(toFr||!good) speak(c.fr);
     if(!good) requeue(s,c);
@@ -300,16 +370,18 @@ function renderDone(){
   const s=session, total=s.right+s.wrong, acc= total? Math.round(s.right/total*100):0, gained=S.xp-s.xp0;
   const title = acc>=90?'Excellent !':acc>=70?'Très bien !':acc>=50?'Pas mal !':'Courage !';
   const scrawl = acc>=90?'bravo, 20/20':acc>=70?'keep it up':acc>=50?'getting there':'practice makes perfect';
-  $('#app').innerHTML = topbar()+`<section class="done">
+  const newlyUnlocked=(S.unlockedLevel||0)>s.levelAtStart ? LEVELS[S.unlockedLevel] : null;
+  $('#app').innerHTML = topbar(s.level)+`<section class="done">
     <h1>${title}</h1><span class="scrawl">${scrawl}</span>
-    <div class="stats"><div class="stat"><b>${acc}%</b><span>correct</span></div><div class="stat"><b>+${gained}</b><span>points</span></div><div class="stat"><b>${s.newLearned}</b><span>new words</span></div></div>
+    <div class="stats"><div class="stat"><b>${acc}%</b><span>correct</span></div><div class="stat"><b>+${gained}</b><span>points</span></div><div class="stat"><b>${s.newLearned}</b><span>new cards learned</span></div></div>
     <div class="btns">
+      ${newlyUnlocked ? `<a class="cta" href="${levelLink(newlyUnlocked)}">Start ${newlyUnlocked}</a>` : ''}
       ${s.cid==='all'?'':`<a class="cta" href="#/study/${s.cid}/${s.mode}" id="again2">Study 12 more</a>`}
       ${s.cid==='all'?'':`<a class="cta alt" href="#/study/${s.cid}/${s.mode==='quiz'?'cards':'quiz'}">Switch to ${s.mode==='quiz'?'flashcards':'quiz'}</a>`}
-      <a class="back" style="justify-content:center;margin-top:6px" href="#/">Back to all decks</a>
+      <a class="back" style="justify-content:center;margin-top:6px" href="${levelLink(s.level||'A1')}">Back to decks</a>
     </div></section>`;
   bindTop();
-  const ag=$('#again2'); if(ag) ag.onclick=e=>{ e.preventDefault(); startStudy(s.cid,s.mode); };
+  const ag=$('#again2'); if(ag) ag.onclick=e=>{ e.preventDefault(); startStudy(s.cid,s.mode,s.level); };
   if(acc>=70) confetti();
 }
 
@@ -330,12 +402,15 @@ async function boot(){
   try{
     const res=await fetch('/vocabulary.json',{cache:'no-cache'});
     const RAW=await res.json();
-    CATS = RAW.cats.map(([id,name,emoji,group])=>({id,name,emoji,group}));
+    CATS = RAW.cats.map(([id,name,emoji,group,level])=>({id,name,emoji,group,level}));
     CAT = Object.fromEntries(CATS.map(c=>[c.id,c]));
-    CARDS = RAW.cards.map(([id,fr,en,g,t,pron,note,ci])=>({id,fr,en,g,t,pron,note,cat:CATS[ci].id}));
+    CARDS = RAW.cards.map(([id,fr,en,g,t,pron,note,ci])=>({id,fr,en,g,t,pron,note,cat:CATS[ci].id,level:CATS[ci].level}));
     BYID = Object.fromEntries(CARDS.map(c=>[c.id,c]));
     BYCAT = {}; CARDS.forEach(c=>(BYCAT[c.cat]=BYCAT[c.cat]||[]).push(c));
-    GROUPS = [...new Set(CATS.map(c=>c.group))];
+    BYLEVEL = Object.fromEntries(LEVELS.map(level=>[level,CARDS.filter(c=>c.level===level)]));
+    const previous=S.unlockedLevel||0;
+    advanceLevels();
+    if(S.unlockedLevel!==previous) save();
   }catch(e){ $('#app').innerHTML='<div class="empty"><p>The word list could not load. Check your connection and reload the page.</p></div>'; return; }
   render();
 }
