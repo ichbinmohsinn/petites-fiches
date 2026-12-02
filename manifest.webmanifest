@@ -1,7 +1,7 @@
 {
   "name": "Petites Fiches",
   "short_name": "Petites Fiches",
-  "description": "Practise beginner French with flashcards, quizzes and spaced review.",
+  "description": "Practise French from A1 to B2 with flashcards, quizzes and spaced review.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F4F7FD",

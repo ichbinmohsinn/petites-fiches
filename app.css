@@ -51,6 +51,17 @@ a{color:inherit}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);font-weight:600;font-size:15px;white-space:nowrap}
 .icon-btn{border:0;background:var(--card);box-shadow:var(--shadow);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px}
 
+/* Level selection */
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:26px}
+.levels a{display:flex;flex-direction:column;gap:3px;padding:10px 8px;text-align:center;text-decoration:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;min-width:0}
+.levels a:hover{border-color:var(--masc)}
+.levels a[aria-current="page"]{border-color:var(--masc);box-shadow:inset 0 0 0 1px var(--masc)}
+.levels b{font-size:17px}
+.levels span{font-size:12px;color:var(--ink-soft);white-space:nowrap}
+.level-locked{max-width:480px;margin:24px auto 40px}
+.level-locked h1{margin-top:0}
+.level-review{margin-top:8px}
+
 /* Home */
 .hello{display:grid;gap:18px;margin-bottom:36px}
 @media (min-width:820px){.hello{grid-template-columns:1.3fr 1fr;align-items:end}}

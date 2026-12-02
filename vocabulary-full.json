@@ -1,371 +1,519 @@
 {
- "version": 1,
- "source": "French Test Master Notes (Prêt-à-parler 1, Units 2 to 11)",
- "level": "A1 to A2",
+ "version": 2,
+ "source": "French Test Master Notes (Prêt-à-parler 1, Units 2 to 11). Additional practice vocabulary written for Petites Fiches",
+ "level": "A1 to B2",
  "categories": [
   {
    "id": "greetings",
    "name": "Greetings & Politeness",
    "emoji": "👋",
    "group": "Essentials",
-   "count": 28
+   "count": 28,
+   "level": "A1"
   },
   {
    "id": "survival",
    "name": "Classroom Survival Phrases",
    "emoji": "🙋",
    "group": "Essentials",
-   "count": 11
+   "count": 11,
+   "level": "A1"
   },
   {
    "id": "classroom",
    "name": "School & Classroom",
    "emoji": "🎒",
    "group": "Essentials",
-   "count": 58
+   "count": 58,
+   "level": "A1"
   },
   {
    "id": "numbers",
    "name": "Numbers",
    "emoji": "🔢",
    "group": "Essentials",
-   "count": 59
+   "count": 59,
+   "level": "A1"
   },
   {
    "id": "calendar",
    "name": "Days, Months & Seasons",
    "emoji": "📅",
    "group": "Essentials",
-   "count": 50
+   "count": 50,
+   "level": "A1"
   },
   {
    "id": "time",
    "name": "Time & Frequency",
    "emoji": "⏰",
    "group": "Essentials",
-   "count": 31
+   "count": 31,
+   "level": "A1"
   },
   {
    "id": "colours",
    "name": "Colours",
    "emoji": "🎨",
    "group": "Essentials",
-   "count": 23
+   "count": 23,
+   "level": "A1"
   },
   {
    "id": "small-words",
    "name": "Small Words",
    "emoji": "🔗",
    "group": "Essentials",
-   "count": 57
+   "count": 57,
+   "level": "A1"
   },
   {
    "id": "people",
    "name": "People & Identity",
    "emoji": "🧑",
    "group": "People",
-   "count": 40
+   "count": 40,
+   "level": "A1"
   },
   {
    "id": "family",
    "name": "Family",
    "emoji": "👨‍👩‍👧",
    "group": "People",
-   "count": 35
+   "count": 35,
+   "level": "A1"
   },
   {
    "id": "jobs",
    "name": "Jobs",
    "emoji": "💼",
    "group": "People",
-   "count": 79
+   "count": 79,
+   "level": "A2"
   },
   {
    "id": "appearance",
    "name": "Describing People",
    "emoji": "🙂",
    "group": "People",
-   "count": 61
+   "count": 61,
+   "level": "A2"
   },
   {
    "id": "body",
    "name": "Body & Health",
    "emoji": "🫀",
    "group": "People",
-   "count": 39
+   "count": 39,
+   "level": "A2"
   },
   {
    "id": "countries",
    "name": "Countries & Cities",
    "emoji": "🌍",
    "group": "People",
-   "count": 46
+   "count": 46,
+   "level": "A1"
   },
   {
    "id": "nationalities",
    "name": "Nationalities",
    "emoji": "🪪",
    "group": "People",
-   "count": 29
+   "count": 29,
+   "level": "A1"
   },
   {
    "id": "routine",
    "name": "Daily Routine",
    "emoji": "🪥",
    "group": "Daily Life",
-   "count": 49
+   "count": 49,
+   "level": "A1"
   },
   {
    "id": "clothes",
    "name": "Clothes & Accessories",
    "emoji": "👕",
    "group": "Daily Life",
-   "count": 40
+   "count": 40,
+   "level": "A1"
   },
   {
    "id": "house",
    "name": "House & Rooms",
    "emoji": "🏠",
    "group": "Daily Life",
-   "count": 34
+   "count": 34,
+   "level": "A1"
   },
   {
    "id": "furniture",
    "name": "Furniture",
    "emoji": "🛋️",
    "group": "Daily Life",
-   "count": 21
+   "count": 21,
+   "level": "A1"
   },
   {
    "id": "appliances",
    "name": "Appliances & Tech",
    "emoji": "📺",
    "group": "Daily Life",
-   "count": 12
+   "count": 12,
+   "level": "A2"
   },
   {
    "id": "home-describing",
    "name": "Describing a Home",
    "emoji": "✨",
    "group": "Daily Life",
-   "count": 26
+   "count": 26,
+   "level": "A2"
   },
   {
    "id": "digital",
    "name": "Internet & Phones",
    "emoji": "📱",
    "group": "Daily Life",
-   "count": 37
+   "count": 37,
+   "level": "A2"
   },
   {
    "id": "weather",
    "name": "Weather",
    "emoji": "☀️",
    "group": "Daily Life",
-   "count": 23
+   "count": 23,
+   "level": "A1"
   },
   {
    "id": "meals",
    "name": "Meals & Courses",
    "emoji": "🍽️",
    "group": "Food & Drink",
-   "count": 11
+   "count": 11,
+   "level": "A1"
   },
   {
    "id": "meat-fish",
    "name": "Meat & Fish",
    "emoji": "🍗",
    "group": "Food & Drink",
-   "count": 16
+   "count": 16,
+   "level": "A2"
   },
   {
    "id": "vegetables",
    "name": "Vegetables",
    "emoji": "🥕",
    "group": "Food & Drink",
-   "count": 21
+   "count": 21,
+   "level": "A1"
   },
   {
    "id": "fruit",
    "name": "Fruit",
    "emoji": "🍎",
    "group": "Food & Drink",
-   "count": 16
+   "count": 16,
+   "level": "A1"
   },
   {
    "id": "bakery-dairy",
    "name": "Bakery & Dairy",
    "emoji": "🥐",
    "group": "Food & Drink",
-   "count": 16
+   "count": 16,
+   "level": "A2"
   },
   {
    "id": "pantry",
    "name": "Pantry & Spices",
    "emoji": "🧂",
    "group": "Food & Drink",
-   "count": 20
+   "count": 20,
+   "level": "A2"
   },
   {
    "id": "dishes",
    "name": "Dishes",
    "emoji": "🍲",
    "group": "Food & Drink",
-   "count": 20
+   "count": 20,
+   "level": "A2"
   },
   {
    "id": "drinks",
    "name": "Drinks",
    "emoji": "☕",
    "group": "Food & Drink",
-   "count": 15
+   "count": 15,
+   "level": "A1"
   },
   {
    "id": "taste-cooking",
    "name": "Taste & Cooking",
    "emoji": "👩‍🍳",
    "group": "Food & Drink",
-   "count": 30
+   "count": 30,
+   "level": "A2"
   },
   {
    "id": "table",
    "name": "At the Table",
    "emoji": "🍴",
    "group": "Food & Drink",
-   "count": 16
+   "count": 16,
+   "level": "A1"
   },
   {
    "id": "quantities",
    "name": "Quantities & Containers",
    "emoji": "⚖️",
    "group": "Food & Drink",
-   "count": 23
+   "count": 23,
+   "level": "A2"
   },
   {
    "id": "restaurant-phrases",
    "name": "Shopping & Restaurant Phrases",
    "emoji": "🧾",
    "group": "Food & Drink",
-   "count": 15
+   "count": 15,
+   "level": "A2"
   },
   {
    "id": "city",
    "name": "City & Streets",
    "emoji": "🏙️",
    "group": "Out & About",
-   "count": 41
+   "count": 41,
+   "level": "A1"
   },
   {
    "id": "shops",
    "name": "Shops & Services",
    "emoji": "🏪",
    "group": "Out & About",
-   "count": 28
+   "count": 28,
+   "level": "A2"
   },
   {
    "id": "supermarket",
    "name": "At the Supermarket",
    "emoji": "🛒",
    "group": "Out & About",
-   "count": 37
+   "count": 37,
+   "level": "A2"
   },
   {
    "id": "directions",
    "name": "Directions & Position",
    "emoji": "🧭",
    "group": "Out & About",
-   "count": 37
+   "count": 37,
+   "level": "A2"
   },
   {
    "id": "transport",
    "name": "Transport",
    "emoji": "🚆",
    "group": "Out & About",
-   "count": 39
+   "count": 39,
+   "level": "A2"
   },
   {
    "id": "travel",
    "name": "Travel & Hotel",
    "emoji": "🧳",
    "group": "Out & About",
-   "count": 32
+   "count": 32,
+   "level": "A2"
   },
   {
    "id": "nature",
    "name": "Nature & Landscape",
    "emoji": "🌳",
    "group": "Out & About",
-   "count": 15
+   "count": 15,
+   "level": "A2"
   },
   {
    "id": "sports",
    "name": "Sports",
    "emoji": "⚽",
    "group": "Free Time",
-   "count": 32
+   "count": 32,
+   "level": "A2"
   },
   {
    "id": "hobbies",
    "name": "Hobbies & Going Out",
    "emoji": "🎭",
    "group": "Free Time",
-   "count": 47
+   "count": 47,
+   "level": "A2"
   },
   {
    "id": "animals",
    "name": "Animals & Pets",
    "emoji": "🐶",
    "group": "Free Time",
-   "count": 11
+   "count": 11,
+   "level": "A1"
   },
   {
    "id": "culture",
    "name": "French Culture",
    "emoji": "🇫🇷",
    "group": "Free Time",
-   "count": 16
+   "count": 16,
+   "level": "A2"
   },
   {
    "id": "verbs-essential",
    "name": "Essential Verbs",
    "emoji": "⭐",
    "group": "Verbs",
-   "count": 26
+   "count": 26,
+   "level": "A1"
   },
   {
    "id": "verbs-opposites",
    "name": "Verb Opposites",
    "emoji": "🔁",
    "group": "Verbs",
-   "count": 12
+   "count": 12,
+   "level": "A2"
   },
   {
    "id": "verbs-more",
    "name": "More Useful Verbs",
    "emoji": "🏃",
    "group": "Verbs",
-   "count": 52
+   "count": 52,
+   "level": "A2"
   },
   {
    "id": "opinions",
    "name": "Opinions & Reactions",
    "emoji": "💬",
    "group": "Expressions",
-   "count": 12
+   "count": 12,
+   "level": "A2"
   },
   {
    "id": "invitations",
    "name": "Invitations",
    "emoji": "💌",
    "group": "Expressions",
-   "count": 15
+   "count": 15,
+   "level": "A2"
   },
   {
    "id": "expressions",
    "name": "Everyday Expressions",
    "emoji": "🗯️",
    "group": "Expressions",
-   "count": 17
+   "count": 17,
+   "level": "A2"
+  },
+  {
+   "id": "a1-quick-questions",
+   "name": "Simple Questions",
+   "emoji": "💬",
+   "group": "Essentials",
+   "count": 10,
+   "level": "A1"
+  },
+  {
+   "id": "a1-daily-phrases",
+   "name": "Everyday Requests",
+   "emoji": "🗣️",
+   "group": "Daily Life",
+   "count": 10,
+   "level": "A1"
+  },
+  {
+   "id": "a2-appointments",
+   "name": "Appointments and Plans",
+   "emoji": "📅",
+   "group": "Daily Life",
+   "count": 10,
+   "level": "A2"
+  },
+  {
+   "id": "a2-travel-problems",
+   "name": "Travel Problems",
+   "emoji": "🚆",
+   "group": "Out & About",
+   "count": 10,
+   "level": "A2"
+  },
+  {
+   "id": "b1-work-study",
+   "name": "Work and Study",
+   "emoji": "💼",
+   "group": "Work & Study",
+   "count": 10,
+   "level": "B1"
+  },
+  {
+   "id": "b1-telling-stories",
+   "name": "Telling a Story",
+   "emoji": "📖",
+   "group": "Conversation",
+   "count": 10,
+   "level": "B1"
+  },
+  {
+   "id": "b1-opinions",
+   "name": "Opinions and Advice",
+   "emoji": "💭",
+   "group": "Conversation",
+   "count": 10,
+   "level": "B1"
+  },
+  {
+   "id": "b1-environment",
+   "name": "Environment and Daily Choices",
+   "emoji": "🌿",
+   "group": "Society",
+   "count": 10,
+   "level": "B1"
+  },
+  {
+   "id": "b2-argument",
+   "name": "Building an Argument",
+   "emoji": "⚖️",
+   "group": "Discussion",
+   "count": 10,
+   "level": "B2"
+  },
+  {
+   "id": "b2-formal",
+   "name": "Formal Communication",
+   "emoji": "✉️",
+   "group": "Work & Study",
+   "count": 10,
+   "level": "B2"
+  },
+  {
+   "id": "b2-media",
+   "name": "Media and Evidence",
+   "emoji": "📰",
+   "group": "Society",
+   "count": 10,
+   "level": "B2"
+  },
+  {
+   "id": "b2-conditions",
+   "name": "Conditions and Concessions",
+   "emoji": "🧩",
+   "group": "Discussion",
+   "count": 10,
+   "level": "B2"
   }
  ],
  "cards": [
@@ -11801,6 +11949,731 @@
    "en": "to reach your destination",
    "type": "phrase",
    "cat": "expressions"
+  },
+  {
+   "id": "a1-quick-questions-001",
+   "fr": "Où sont les toilettes s’il vous plaît ?",
+   "en": "Where is the restroom, please?",
+   "cat": "a1-quick-questions"
+  },
+  {
+   "id": "a1-quick-questions-002",
+   "fr": "Est-ce que je peux entrer ?",
+   "en": "May I come in?",
+   "cat": "a1-quick-questions"
+  },
+  {
+   "id": "a1-quick-questions-003",
+   "fr": "Je peux m’asseoir ici ?",
+   "en": "May I sit here?",
+   "cat": "a1-quick-questions"
+  },
+  {
+   "id": "a1-quick-questions-004",
+   "fr": "Vous pouvez parler plus lentement ?",
+   "en": "Can you speak more slowly?",
+   "cat": "a1-quick-questions"
+  },
+  {
+   "id": "a1-quick-questions-005",
+   "fr": "Vous pouvez écrire le mot ?",
+   "en": "Can you write down the word?",
+   "cat": "a1-quick-questions"
+  },
+  {
+   "id": "a1-quick-questions-006",
+   "fr": "Quel est votre numéro de téléphone ?",
+   "en": "What is your phone number?",
+   "cat": "a1-quick-questions"
+  },
+  {
+   "id": "a1-quick-questions-007",
+   "fr": "C’est pour aujourd’hui ou pour demain ?",
+   "en": "Is it for today or tomorrow?",
+   "cat": "a1-quick-questions"
+  },
+  {
+   "id": "a1-quick-questions-008",
+   "fr": "Il est quelle heure chez toi ?",
+   "en": "What time is it where you are?",
+   "cat": "a1-quick-questions"
+  },
+  {
+   "id": "a1-quick-questions-009",
+   "fr": "Vous acceptez la carte bancaire ?",
+   "en": "Do you take cards?",
+   "cat": "a1-quick-questions"
+  },
+  {
+   "id": "a1-quick-questions-010",
+   "fr": "C’est ouvert le dimanche ?",
+   "en": "Is it open on Sundays?",
+   "cat": "a1-quick-questions"
+  },
+  {
+   "id": "a1-daily-phrases-001",
+   "fr": "Un verre d’eau sans glaçons s’il vous plaît.",
+   "en": "A glass of water without ice, please.",
+   "cat": "a1-daily-phrases"
+  },
+  {
+   "id": "a1-daily-phrases-002",
+   "fr": "Je cherche une prise électrique.",
+   "en": "I’m looking for an electrical outlet.",
+   "cat": "a1-daily-phrases"
+  },
+  {
+   "id": "a1-daily-phrases-003",
+   "fr": "Je peux garder le menu ?",
+   "en": "Can I keep the menu?",
+   "cat": "a1-daily-phrases"
+  },
+  {
+   "id": "a1-daily-phrases-004",
+   "fr": "Vous avez une table pour deux près de la fenêtre ?",
+   "en": "Do you have a table for two near the window?",
+   "cat": "a1-daily-phrases"
+  },
+  {
+   "id": "a1-daily-phrases-005",
+   "fr": "Je voudrais un sac en papier.",
+   "en": "I’d like a paper bag.",
+   "cat": "a1-daily-phrases"
+  },
+  {
+   "id": "a1-daily-phrases-006",
+   "fr": "Je n’ai pas de monnaie.",
+   "en": "I don’t have any change.",
+   "cat": "a1-daily-phrases"
+  },
+  {
+   "id": "a1-daily-phrases-007",
+   "fr": "Attendez devant la porte s’il vous plaît.",
+   "en": "Wait in front of the door, please.",
+   "cat": "a1-daily-phrases"
+  },
+  {
+   "id": "a1-daily-phrases-008",
+   "fr": "Je suis à la maison ce soir.",
+   "en": "I’m home this evening.",
+   "cat": "a1-daily-phrases"
+  },
+  {
+   "id": "a1-daily-phrases-009",
+   "fr": "Le bus arrive dans cinq minutes.",
+   "en": "The bus arrives in five minutes.",
+   "cat": "a1-daily-phrases"
+  },
+  {
+   "id": "a1-daily-phrases-010",
+   "fr": "Le magasin ferme à six heures.",
+   "en": "The shop closes at six o’clock.",
+   "cat": "a1-daily-phrases"
+  },
+  {
+   "id": "a2-appointments-001",
+   "fr": "reporter un rendez-vous",
+   "en": "to postpone an appointment",
+   "cat": "a2-appointments"
+  },
+  {
+   "id": "a2-appointments-002",
+   "fr": "avancer l’heure du rendez-vous",
+   "en": "to move the appointment to an earlier time",
+   "cat": "a2-appointments"
+  },
+  {
+   "id": "a2-appointments-003",
+   "fr": "un créneau disponible",
+   "en": "an available time slot",
+   "cat": "a2-appointments"
+  },
+  {
+   "id": "a2-appointments-004",
+   "fr": "être en avance",
+   "en": "to be early",
+   "cat": "a2-appointments"
+  },
+  {
+   "id": "a2-appointments-005",
+   "fr": "avoir un empêchement",
+   "en": "to have something come up",
+   "cat": "a2-appointments"
+  },
+  {
+   "id": "a2-appointments-006",
+   "fr": "Je ne pourrai pas venir mardi.",
+   "en": "I won’t be able to come on Tuesday.",
+   "cat": "a2-appointments"
+  },
+  {
+   "id": "a2-appointments-007",
+   "fr": "Ça vous irait jeudi matin ?",
+   "en": "Would Thursday morning work for you?",
+   "cat": "a2-appointments"
+  },
+  {
+   "id": "a2-appointments-008",
+   "fr": "Prévenez-moi si vous avez du retard.",
+   "en": "Let me know if you’re running late.",
+   "cat": "a2-appointments"
+  },
+  {
+   "id": "a2-appointments-009",
+   "fr": "Je me suis trompé de jour.",
+   "en": "I got the day wrong.",
+   "cat": "a2-appointments",
+   "note": "A woman can say Je me suis trompée."
+  },
+  {
+   "id": "a2-appointments-010",
+   "fr": "Je passerai après le travail.",
+   "en": "I’ll stop by after work.",
+   "cat": "a2-appointments"
+  },
+  {
+   "id": "a2-travel-problems-001",
+   "fr": "rater sa correspondance",
+   "en": "to miss one’s connection",
+   "cat": "a2-travel-problems"
+  },
+  {
+   "id": "a2-travel-problems-002",
+   "fr": "un billet aller-retour",
+   "en": "a round-trip ticket",
+   "cat": "a2-travel-problems"
+  },
+  {
+   "id": "a2-travel-problems-003",
+   "fr": "un train supprimé",
+   "en": "a cancelled train",
+   "cat": "a2-travel-problems"
+  },
+  {
+   "id": "a2-travel-problems-004",
+   "fr": "un justificatif de retard",
+   "en": "proof of a delay",
+   "cat": "a2-travel-problems"
+  },
+  {
+   "id": "a2-travel-problems-005",
+   "fr": "une consigne à bagages",
+   "en": "a luggage locker",
+   "cat": "a2-travel-problems"
+  },
+  {
+   "id": "a2-travel-problems-006",
+   "fr": "Le quai a changé au dernier moment.",
+   "en": "The platform changed at the last minute.",
+   "cat": "a2-travel-problems"
+  },
+  {
+   "id": "a2-travel-problems-007",
+   "fr": "Ma valise n’est pas arrivée.",
+   "en": "My suitcase didn’t arrive.",
+   "cat": "a2-travel-problems"
+  },
+  {
+   "id": "a2-travel-problems-008",
+   "fr": "Est-ce que le petit déjeuner est compris ?",
+   "en": "Is breakfast included?",
+   "cat": "a2-travel-problems"
+  },
+  {
+   "id": "a2-travel-problems-009",
+   "fr": "On a dû changer de train à Lyon.",
+   "en": "We had to change trains in Lyon.",
+   "cat": "a2-travel-problems"
+  },
+  {
+   "id": "a2-travel-problems-010",
+   "fr": "J’ai réservé une chambre pour trois nuits.",
+   "en": "I booked a room for three nights.",
+   "cat": "a2-travel-problems"
+  },
+  {
+   "id": "b1-work-study-001",
+   "fr": "poser sa candidature",
+   "en": "to apply for a position",
+   "cat": "b1-work-study"
+  },
+  {
+   "id": "b1-work-study-002",
+   "fr": "passer un entretien",
+   "en": "to attend an interview",
+   "cat": "b1-work-study"
+  },
+  {
+   "id": "b1-work-study-003",
+   "fr": "se mettre à jour",
+   "en": "to get up to date",
+   "cat": "b1-work-study"
+  },
+  {
+   "id": "b1-work-study-004",
+   "fr": "rendre un devoir",
+   "en": "to hand in an assignment",
+   "cat": "b1-work-study"
+  },
+  {
+   "id": "b1-work-study-005",
+   "fr": "un délai supplémentaire",
+   "en": "extra time before a deadline",
+   "cat": "b1-work-study"
+  },
+  {
+   "id": "b1-work-study-006",
+   "fr": "prendre des notes en réunion",
+   "en": "to take notes during a meeting",
+   "cat": "b1-work-study"
+  },
+  {
+   "id": "b1-work-study-007",
+   "fr": "être chargé d’un projet",
+   "en": "to be responsible for a project",
+   "cat": "b1-work-study"
+  },
+  {
+   "id": "b1-work-study-008",
+   "fr": "répartir les tâches",
+   "en": "to divide up the tasks",
+   "cat": "b1-work-study"
+  },
+  {
+   "id": "b1-work-study-009",
+   "fr": "Je cherche un stage dans ce domaine.",
+   "en": "I’m looking for an internship in this field.",
+   "cat": "b1-work-study"
+  },
+  {
+   "id": "b1-work-study-010",
+   "fr": "Pourriez-vous me donner un exemple concret ?",
+   "en": "Could you give me a specific example?",
+   "cat": "b1-work-study"
+  },
+  {
+   "id": "b1-telling-stories-001",
+   "fr": "tout à coup",
+   "en": "all of a sudden",
+   "cat": "b1-telling-stories"
+  },
+  {
+   "id": "b1-telling-stories-002",
+   "fr": "au bout de quelques jours",
+   "en": "after a few days",
+   "cat": "b1-telling-stories"
+  },
+  {
+   "id": "b1-telling-stories-003",
+   "fr": "entre-temps",
+   "en": "in the meantime",
+   "cat": "b1-telling-stories"
+  },
+  {
+   "id": "b1-telling-stories-004",
+   "fr": "s’en rendre compte",
+   "en": "to realise it",
+   "cat": "b1-telling-stories"
+  },
+  {
+   "id": "b1-telling-stories-005",
+   "fr": "finir par accepter",
+   "en": "to end up accepting",
+   "cat": "b1-telling-stories"
+  },
+  {
+   "id": "b1-telling-stories-006",
+   "fr": "se souvenir d’un détail",
+   "en": "to remember a detail",
+   "cat": "b1-telling-stories"
+  },
+  {
+   "id": "b1-telling-stories-007",
+   "fr": "ça m’a pris par surprise",
+   "en": "it caught me by surprise",
+   "cat": "b1-telling-stories"
+  },
+  {
+   "id": "b1-telling-stories-008",
+   "fr": "J’étais sur le point de partir.",
+   "en": "I was just about to leave.",
+   "cat": "b1-telling-stories"
+  },
+  {
+   "id": "b1-telling-stories-009",
+   "fr": "Je ne m’attendais pas à le revoir.",
+   "en": "I didn’t expect to see him again.",
+   "cat": "b1-telling-stories"
+  },
+  {
+   "id": "b1-telling-stories-010",
+   "fr": "Depuis ce jour-là je vérifie toujours l’adresse.",
+   "en": "Since that day I always check the address.",
+   "cat": "b1-telling-stories"
+  },
+  {
+   "id": "b1-opinions-001",
+   "fr": "à mon sens",
+   "en": "in my view",
+   "cat": "b1-opinions"
+  },
+  {
+   "id": "b1-opinions-002",
+   "fr": "prendre une décision",
+   "en": "to make a decision",
+   "cat": "b1-opinions"
+  },
+  {
+   "id": "b1-opinions-003",
+   "fr": "tenir compte de quelque chose",
+   "en": "to take something into account",
+   "cat": "b1-opinions"
+  },
+  {
+   "id": "b1-opinions-004",
+   "fr": "changer d’avis",
+   "en": "to change one’s mind",
+   "cat": "b1-opinions"
+  },
+  {
+   "id": "b1-opinions-005",
+   "fr": "faire un choix difficile",
+   "en": "to make a difficult choice",
+   "cat": "b1-opinions"
+  },
+  {
+   "id": "b1-opinions-006",
+   "fr": "Je ne suis pas tout à fait d’accord.",
+   "en": "I don’t entirely agree.",
+   "cat": "b1-opinions"
+  },
+  {
+   "id": "b1-opinions-007",
+   "fr": "Ça dépend de la situation.",
+   "en": "It depends on the situation.",
+   "cat": "b1-opinions"
+  },
+  {
+   "id": "b1-opinions-008",
+   "fr": "À ta place, je prendrais le train.",
+   "en": "If I were you, I’d take the train.",
+   "cat": "b1-opinions"
+  },
+  {
+   "id": "b1-opinions-009",
+   "fr": "Si j’avais le choix, je resterais ici.",
+   "en": "If I had the choice, I’d stay here.",
+   "cat": "b1-opinions"
+  },
+  {
+   "id": "b1-opinions-010",
+   "fr": "Je te conseille de comparer les deux offres.",
+   "en": "I suggest you compare the two offers.",
+   "cat": "b1-opinions"
+  },
+  {
+   "id": "b1-environment-001",
+   "fr": "les déchets ménagers",
+   "en": "household waste",
+   "cat": "b1-environment"
+  },
+  {
+   "id": "b1-environment-002",
+   "fr": "trier ses déchets",
+   "en": "to sort one’s waste",
+   "cat": "b1-environment"
+  },
+  {
+   "id": "b1-environment-003",
+   "fr": "réduire sa consommation d’eau",
+   "en": "to reduce one’s water use",
+   "cat": "b1-environment"
+  },
+  {
+   "id": "b1-environment-004",
+   "fr": "le gaspillage alimentaire",
+   "en": "food waste",
+   "cat": "b1-environment"
+  },
+  {
+   "id": "b1-environment-005",
+   "fr": "un emballage réutilisable",
+   "en": "reusable packaging",
+   "cat": "b1-environment"
+  },
+  {
+   "id": "b1-environment-006",
+   "fr": "les produits de saison",
+   "en": "seasonal produce",
+   "cat": "b1-environment"
+  },
+  {
+   "id": "b1-environment-007",
+   "fr": "un trajet en covoiturage",
+   "en": "a carpool journey",
+   "cat": "b1-environment"
+  },
+  {
+   "id": "b1-environment-008",
+   "fr": "une piste cyclable",
+   "en": "a cycle lane",
+   "cat": "b1-environment"
+  },
+  {
+   "id": "b1-environment-009",
+   "fr": "On essaie d’acheter moins de produits jetables.",
+   "en": "We’re trying to buy fewer disposable products.",
+   "cat": "b1-environment"
+  },
+  {
+   "id": "b1-environment-010",
+   "fr": "Il y aurait moins de bruit si les voitures roulaient moins vite.",
+   "en": "There would be less noise if cars drove more slowly.",
+   "cat": "b1-environment"
+  },
+  {
+   "id": "b2-argument-001",
+   "fr": "nuancer son propos",
+   "en": "to qualify one’s argument",
+   "cat": "b2-argument"
+  },
+  {
+   "id": "b2-argument-002",
+   "fr": "remettre en question une idée reçue",
+   "en": "to challenge a commonly held belief",
+   "cat": "b2-argument"
+  },
+  {
+   "id": "b2-argument-003",
+   "fr": "soulever une objection",
+   "en": "to raise an objection",
+   "cat": "b2-argument"
+  },
+  {
+   "id": "b2-argument-004",
+   "fr": "étayer un argument",
+   "en": "to back up an argument",
+   "cat": "b2-argument"
+  },
+  {
+   "id": "b2-argument-005",
+   "fr": "tirer une conclusion hâtive",
+   "en": "to jump to a conclusion",
+   "cat": "b2-argument"
+  },
+  {
+   "id": "b2-argument-006",
+   "fr": "un point de vue réducteur",
+   "en": "an oversimplified point of view",
+   "cat": "b2-argument"
+  },
+  {
+   "id": "b2-argument-007",
+   "fr": "Il convient de distinguer les deux questions.",
+   "en": "It is worth distinguishing between the two issues.",
+   "cat": "b2-argument"
+  },
+  {
+   "id": "b2-argument-008",
+   "fr": "Cela dit, le problème reste entier.",
+   "en": "That said, the problem remains unresolved.",
+   "cat": "b2-argument"
+  },
+  {
+   "id": "b2-argument-009",
+   "fr": "Quoi qu’il en soit, cette décision mérite d’être expliquée.",
+   "en": "In any case, this decision deserves an explanation.",
+   "cat": "b2-argument"
+  },
+  {
+   "id": "b2-argument-010",
+   "fr": "Certes, le coût a baissé, mais la qualité en a souffert.",
+   "en": "Admittedly, costs fell, but quality suffered as a result.",
+   "cat": "b2-argument"
+  },
+  {
+   "id": "b2-formal-001",
+   "fr": "accuser réception d’un courrier",
+   "en": "to acknowledge receipt of a letter",
+   "cat": "b2-formal"
+  },
+  {
+   "id": "b2-formal-002",
+   "fr": "déposer une réclamation",
+   "en": "to file a complaint",
+   "cat": "b2-formal"
+  },
+  {
+   "id": "b2-formal-003",
+   "fr": "formuler une demande",
+   "en": "to put a request into words",
+   "cat": "b2-formal"
+  },
+  {
+   "id": "b2-formal-004",
+   "fr": "un échéancier",
+   "en": "a timetable of deadlines",
+   "cat": "b2-formal"
+  },
+  {
+   "id": "b2-formal-005",
+   "fr": "une pièce justificative",
+   "en": "a supporting document",
+   "cat": "b2-formal"
+  },
+  {
+   "id": "b2-formal-006",
+   "fr": "donner suite à une demande",
+   "en": "to act on a request",
+   "cat": "b2-formal"
+  },
+  {
+   "id": "b2-formal-007",
+   "fr": "Je me permets de vous relancer au sujet de mon dossier.",
+   "en": "I’m writing to follow up on my application.",
+   "cat": "b2-formal"
+  },
+  {
+   "id": "b2-formal-008",
+   "fr": "Veuillez trouver ci-joint le document demandé.",
+   "en": "Please find the requested document attached.",
+   "cat": "b2-formal"
+  },
+  {
+   "id": "b2-formal-009",
+   "fr": "Les renseignements fournis demeurent confidentiels.",
+   "en": "The information provided remains confidential.",
+   "cat": "b2-formal"
+  },
+  {
+   "id": "b2-formal-010",
+   "fr": "Sauf erreur de ma part, le paiement n’a pas encore été reçu.",
+   "en": "Unless I am mistaken, the payment has not yet been received.",
+   "cat": "b2-formal"
+  },
+  {
+   "id": "b2-media-001",
+   "fr": "une source fiable",
+   "en": "a reliable source",
+   "cat": "b2-media"
+  },
+  {
+   "id": "b2-media-002",
+   "fr": "une donnée probante",
+   "en": "a convincing piece of evidence",
+   "cat": "b2-media"
+  },
+  {
+   "id": "b2-media-003",
+   "fr": "recouper des informations",
+   "en": "to cross-check information",
+   "cat": "b2-media"
+  },
+  {
+   "id": "b2-media-004",
+   "fr": "un échantillon représentatif",
+   "en": "a representative sample",
+   "cat": "b2-media"
+  },
+  {
+   "id": "b2-media-005",
+   "fr": "une affirmation trompeuse",
+   "en": "a misleading claim",
+   "cat": "b2-media"
+  },
+  {
+   "id": "b2-media-006",
+   "fr": "mettre un chiffre en perspective",
+   "en": "to put a figure into perspective",
+   "cat": "b2-media"
+  },
+  {
+   "id": "b2-media-007",
+   "fr": "Les résultats sont à interpréter avec prudence.",
+   "en": "The results should be interpreted with caution.",
+   "cat": "b2-media"
+  },
+  {
+   "id": "b2-media-008",
+   "fr": "Ce chiffre ne tient pas compte des variations saisonnières.",
+   "en": "This figure does not account for seasonal variation.",
+   "cat": "b2-media"
+  },
+  {
+   "id": "b2-media-009",
+   "fr": "L’enquête ne permet pas d’établir un lien de causalité.",
+   "en": "The study cannot establish a causal link.",
+   "cat": "b2-media"
+  },
+  {
+   "id": "b2-media-010",
+   "fr": "Il est difficile d’en mesurer les conséquences à long terme.",
+   "en": "Its long-term consequences are difficult to assess.",
+   "cat": "b2-media"
+  },
+  {
+   "id": "b2-conditions-001",
+   "fr": "à condition que",
+   "en": "provided that",
+   "cat": "b2-conditions",
+   "note": "Takes the subjunctive."
+  },
+  {
+   "id": "b2-conditions-002",
+   "fr": "pour peu que",
+   "en": "so long as",
+   "cat": "b2-conditions",
+   "note": "Takes the subjunctive."
+  },
+  {
+   "id": "b2-conditions-003",
+   "fr": "quitte à",
+   "en": "even if it means",
+   "cat": "b2-conditions"
+  },
+  {
+   "id": "b2-conditions-004",
+   "fr": "faute de preuves",
+   "en": "for lack of evidence",
+   "cat": "b2-conditions"
+  },
+  {
+   "id": "b2-conditions-005",
+   "fr": "à supposer que",
+   "en": "assuming that",
+   "cat": "b2-conditions",
+   "note": "Takes the subjunctive."
+  },
+  {
+   "id": "b2-conditions-006",
+   "fr": "en dépit des obstacles",
+   "en": "despite the obstacles",
+   "cat": "b2-conditions"
+  },
+  {
+   "id": "b2-conditions-007",
+   "fr": "Sans cette aide, nous n’aurions pas pu avancer.",
+   "en": "Without that help, we would not have been able to move forward.",
+   "cat": "b2-conditions"
+  },
+  {
+   "id": "b2-conditions-008",
+   "fr": "À moins qu’il ne pleuve, nous partirons à pied.",
+   "en": "Unless it rains, we’ll set off on foot.",
+   "cat": "b2-conditions",
+   "note": "The ne after à moins que is optional here and does not negate the verb."
+  },
+  {
+   "id": "b2-conditions-009",
+   "fr": "Pour autant, on ne saurait écarter cette hypothèse.",
+   "en": "Even so, we cannot dismiss this hypothesis.",
+   "cat": "b2-conditions"
+  },
+  {
+   "id": "b2-conditions-010",
+   "fr": "Encore faut-il que les moyens suivent.",
+   "en": "The necessary resources still have to be made available.",
+   "cat": "b2-conditions"
   }
  ]
 }

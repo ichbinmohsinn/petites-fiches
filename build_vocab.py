@@ -4,6 +4,9 @@ import json
 from pathlib import Path
 
 
+LEVELS = ("A1", "A2", "B1", "B2")
+
+
 def main():
     root = Path(__file__).resolve().parent
     source = json.loads((root / "vocabulary-full.json").read_text(encoding="utf-8"))
@@ -11,8 +14,15 @@ def main():
         category["id"]: index for index, category in enumerate(source["categories"])
     }
 
+    if len(category_indexes) != len(source["categories"]):
+        raise ValueError("Duplicate deck ID")
+    if len({card["id"] for card in source["cards"]}) != len(source["cards"]):
+        raise ValueError("Duplicate card ID")
+    if {category["level"] for category in source["categories"]} != set(LEVELS):
+        raise ValueError("The catalogue must include A1, A2, B1 and B2")
+
     categories = [
-        [category["id"], category["name"], category["emoji"], category["group"]]
+        [category["id"], category["name"], category["emoji"], category["group"], category["level"]]
         for category in source["categories"]
     ]
     cards = [
