@@ -1,12 +1,13 @@
 # Petites Fiches
 
-Petites Fiches is a browser app for practising beginner French vocabulary. It contains 1,576 vocabulary cards across 52 themed decks, with French audio, quizzes and scheduled reviews.
+Petites Fiches is a browser app for practising French vocabulary from A1 to B2. It contains 1,696 vocabulary cards across 64 themed decks, with French audio, quizzes and scheduled reviews.
 
 [Try the live demo](https://petites-fiches.vercel.app/). You can start studying as a guest, and the browser saves your progress on that device.
 
 ## Study tools
 
-- Browse decks or search the vocabulary in French or English.
+- Browse A1, A2, B1 and B2 decks or search the current level in French or English.
+- Unlock the next level by recalling every card in the current one at least once. Existing learned cards count toward completion.
 - Study flashcards in either direction and hear the French pronunciation using browser speech synthesis.
 - Take quizzes with distractors drawn from the vocabulary catalogue.
 - Review cards when they are due. Correct answers move cards to longer intervals, while missed cards return sooner.
@@ -45,4 +46,4 @@ Update `vocabulary-full.json`, then regenerate the runtime file:
 python3 build_vocab.py
 ```
 
-Keep existing card IDs when correcting a word or changing its category. Saved progress uses those IDs to identify cards.
+Each deck has a level from A1 to B2. The levels are practical difficulty estimates for vocabulary practice. Keep existing card IDs when correcting a word or changing its category so saved progress still matches.
