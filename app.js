@@ -7,6 +7,7 @@ const APP = CFG.appName || 'Petites Fiches';
 
 let CATS=[], CAT={}, CARDS=[], BYID={}, BYCAT={}, BYLEVEL={};
 const LEVELS=['A1','A2','B1','B2'];
+const EXAM_LENGTH=12, EXAM_PASS=10;
 const DAY = 86400000, INTERVALS=[0,1,3,7,14,30], SESSION_SIZE = 12;
 
 // Local study progress
@@ -37,13 +38,9 @@ function unlocked(level){
   const index=LEVELS.indexOf(level);
   return index>=0 && index<=(S.unlockedLevel||0);
 }
-function advanceLevels(){
-  let index=S.unlockedLevel||0;
-  while(index<LEVELS.length-1 && BYLEVEL[LEVELS[index]].length &&
-    BYLEVEL[LEVELS[index]].every(c=>hasLearned(c.id))) index++;
-  S.unlockedLevel=index;
-}
+function examPassed(level){ return S.examPasses?.[level]===true; }
 function levelLink(level){ return level==='A1' ? '#/' : '#/level/'+level.toLowerCase(); }
+function examLink(level){ return '#/exam/'+level.toLowerCase(); }
 function isDue(id,now=Date.now()){ const s=S.cards[id]; return s && s.d<=now; }
 function catStats(cid){ const list=BYCAT[cid]; let learned=0,mastered=0,due=0; const now=Date.now();
   list.forEach(c=>{const b=box(c.id); if(hasLearned(c.id))learned++; if(b>=4)mastered++; if(isDue(c.id,now))due++;});
@@ -82,7 +79,6 @@ function grade(id, good){
   if(good){ s.b=Math.min(s.b+1,5); s.d=now+INTERVALS[s.b]*DAY; addXp(10); }
   else { s.b=Math.max(1,s.b-1); s.d=now+10*60*1000; addXp(2); }
   S.cards[id]=s; touchDay(); S.today.n++;
-  if(good) advanceLevels();
   save();
 }
 function buildSession(pool){
@@ -130,9 +126,15 @@ function render(){
   keyHandler=null; stopConfetti=true;
   if(!CARDS.length) return;
   const r=route(); window.scrollTo(0,0);
-  if(r.name==='level'){
+  if(r.name==='level'||r.name==='exam'){
     const level=r.arg?.toUpperCase();
-    if(LEVELS.includes(level)) return renderHome(level);
+    if(LEVELS.includes(level)){
+      if(r.name==='exam'){
+        if(unlocked(level)) return renderExamIntro(level);
+        history.replaceState(null,'',levelLink(level));
+      }
+      return renderHome(level);
+    }
   }
   if((r.name==='deck'||r.name==='study') && Object.hasOwn(CAT,r.arg)){
     const deck=CAT[r.arg];
@@ -156,7 +158,7 @@ function render(){
 function levelNav(current){
   return `<nav class="levels" aria-label="Vocabulary levels">${LEVELS.map(level=>{
     const {learned,total}=levelStats(level);
-    const status=!unlocked(level) ? 'Locked' : learned===total ? 'Complete' : `${learned} / ${total}`;
+    const status=!unlocked(level) ? 'Locked' : examPassed(level) ? 'Exam passed' : `${learned} / ${total}`;
     return `<a href="${levelLink(level)}"${level===current?' aria-current="page"':''}>
       <b>${level}</b><span>${status}</span>
     </a>`;
@@ -205,7 +207,7 @@ function renderHome(level){
     $('#app').innerHTML=topbar()+levelNav(level)+`
       <section class="panel level-locked">
         <h1>${level} is locked</h1>
-        <p>Recall every card in ${previous} correctly at least once to unlock ${level}.</p>
+        <p>Pass the ${previous} vocabulary exam to unlock ${level}.</p>
         <a class="cta" href="${levelLink(firstOpen)}">Study ${firstOpen}</a>
       </section>`+footer();
     bindTop();
@@ -220,8 +222,7 @@ function renderHome(level){
   let html = topbar(level) + levelNav(level) + `
   <section class="hello">
     <div><h1 id="greeting">${esc(greeting())}</h1><p>${level} · ${learned} of ${total} cards learned.</p>
-      ${next && unlocked(next) ? `<p><a href="${levelLink(next)}">Continue to ${next}</a></p>` :
-        next ? `<p>Learn all ${level} cards to unlock ${next}.</p>` : ''}
+      ${next && unlocked(next) ? `<p><a href="${levelLink(next)}">Continue to ${next}</a></p>` : ''}
     </div>
     <div class="today">
       <div class="row"><span class="big">${n} / ${S.goal}</span><small>cards today</small></div>
@@ -229,6 +230,14 @@ function renderHome(level){
       <a class="cta" href="#/study/${nx.id}/cards">${learned===total?'Practise': 'Study'} ${esc(nx.name)}</a>
       ${due? `<a class="cta alt level-review" href="#/study/all/${level.toLowerCase()}">Review ${due} waiting card${due>1?'s':''}</a>` : ''}
     </div>
+  </section>
+  <section class="panel exam-entry" aria-labelledby="exam-entry-title">
+    <div>
+      <h2 id="exam-entry-title">${level} vocabulary exam</h2>
+      <p>${next ? `Score at least ${EXAM_PASS} out of ${EXAM_LENGTH} to unlock ${next}.` :
+        `Score at least ${EXAM_PASS} out of ${EXAM_LENGTH} to complete B2.`}</p>
+    </div>
+    <a class="cta alt" href="${examLink(level)}">${examPassed(level) ? 'Retake exam' : 'Take exam'}</a>
   </section>
   <section class="wotd" aria-label="Word of the day">
     <span class="lbl">mot du jour</span>
@@ -290,7 +299,7 @@ function startStudy(cid, mode, level){
   const pool = cid==='all' ? allDue(level) : BYCAT[cid];
   if(!pool.length){ location.hash=levelLink(level||'A1'); return; }
   const ids = cid==='all' ? shuffle(pool.map(c=>c.id)).slice(0,20) : buildSession(pool);
-  session={cid,mode,level,ids,i:0,right:0,wrong:0,requeued:new Set(),xp0:S.xp,newLearned:0,levelAtStart:S.unlockedLevel||0};
+  session={cid,mode,level,ids,i:0,right:0,wrong:0,requeued:new Set(),xp0:S.xp,newLearned:0};
   renderCard();
 }
 function studyShell(inner){
@@ -402,12 +411,10 @@ function renderDone(){
   const s=session, total=s.right+s.wrong, acc= total? Math.round(s.right/total*100):0, gained=S.xp-s.xp0;
   const title = acc>=90?'Excellent !':acc>=70?'Très bien !':acc>=50?'Pas mal !':'Courage !';
   const scrawl = acc>=90?'bravo, 20/20':acc>=70?'keep it up':acc>=50?'getting there':'practice makes perfect';
-  const newlyUnlocked=(S.unlockedLevel||0)>s.levelAtStart ? LEVELS[S.unlockedLevel] : null;
   $('#app').innerHTML = topbar(s.level)+`<section class="done">
     <h1>${title}</h1><span class="scrawl">${scrawl}</span>
     <div class="stats"><div class="stat"><b>${acc}%</b><span>correct</span></div><div class="stat"><b>+${gained}</b><span>points</span></div><div class="stat"><b>${s.newLearned}</b><span>new cards learned</span></div></div>
     <div class="btns">
-      ${newlyUnlocked ? `<a class="cta" href="${levelLink(newlyUnlocked)}">Start ${newlyUnlocked}</a>` : ''}
       ${s.cid==='all'?'':`<a class="cta" href="#/study/${s.cid}/${s.mode}" id="again2">Study 12 more</a>`}
       ${s.cid==='all'?'':`<a class="cta alt" href="#/study/${s.cid}/${s.mode==='quiz'?'cards':'quiz'}">Switch to ${s.mode==='quiz'?'flashcards':'quiz'}</a>`}
       <a class="back" style="justify-content:center;margin-top:6px" href="${levelLink(s.level||'A1')}">Back to decks</a>
@@ -415,6 +422,127 @@ function renderDone(){
   bindTop();
   const ag=$('#again2'); if(ag) ag.onclick=e=>{ e.preventDefault(); startStudy(s.cid,s.mode,s.level); };
   if(acc>=70) confetti();
+}
+
+// Level exams
+function examKey(text){
+  return text.normalize('NFC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?]+$/,'').trim();
+}
+
+function makeExam(level){
+  const cards=BYLEVEL[level], counts={fr:new Map(),en:new Map()};
+  for(const card of cards){
+    for(const lang of ['fr','en']){
+      const key=examKey(card[lang]);
+      counts[lang].set(key,(counts[lang].get(key)||0)+1);
+    }
+  }
+  const eligible=cards.filter(card=>['fr','en'].every(lang=>counts[lang].get(examKey(card[lang]))===1));
+  const decks=new Map();
+  for(const card of shuffle(eligible)){
+    if(!decks.has(card.cat)) decks.set(card.cat,[]);
+    decks.get(card.cat).push(card);
+  }
+  const prompts=[];
+  while(prompts.length<EXAM_LENGTH && decks.size){
+    for(const [id,deck] of decks){
+      prompts.push(deck.pop());
+      if(!deck.length) decks.delete(id);
+      if(prompts.length===EXAM_LENGTH) break;
+    }
+  }
+  if(prompts.length<EXAM_LENGTH) return [];
+  return prompts.map((card,index)=>{
+    const from=index%2===0 ? 'fr' : 'en', to=from==='fr' ? 'en' : 'fr';
+    const related=shuffle(BYCAT[card.cat].filter(candidate=>candidate.t===card.t));
+    const distractors=[...related,...shuffle(BYCAT[card.cat]),...shuffle(cards)];
+    const distinct=new Map([[examKey(card[to]),card[to]]]);
+    for(const candidate of distractors){
+      const label=candidate[to], key=examKey(label);
+      if(!distinct.has(key)) distinct.set(key,label);
+      if(distinct.size===4) break;
+    }
+    const options=shuffle([...distinct.values()]);
+    return { prompt:card[from], from, to, options, correct:card[to] };
+  });
+}
+
+function examShell(level,body){
+  $('#app').innerHTML=topbar(level)+`<section class="study exam">
+    <a class="back" href="${levelLink(level)}">← ${level} decks</a>
+    ${body}
+  </section>`;
+  bindTop();
+  $('#exam-heading').focus();
+}
+
+function renderExamIntro(level){
+  const next=LEVELS[LEVELS.indexOf(level)+1];
+  examShell(level,`<div class="panel">
+    <h1 id="exam-heading" tabindex="-1">${level} vocabulary exam</h1>
+    <p>Answer ${EXAM_LENGTH} questions from the ${level} decks, in both French and English. You’ll see your score and corrections at the end.</p>
+    <p>${next ? `Get at least ${EXAM_PASS} right to unlock ${next}.` :
+      `Get at least ${EXAM_PASS} right to complete B2.`} You can try again.</p>
+    <button type="button" class="cta" id="exam-start">Start exam</button>
+  </div>`);
+  $('#exam-start').onclick=()=>{
+    const questions=makeExam(level);
+    if(questions.length!==EXAM_LENGTH){ toast('This exam is unavailable.'); return; }
+    renderExamQuestion({level,questions,answers:[]});
+  };
+}
+
+function renderExamQuestion(attempt){
+  const {level,questions,answers}=attempt;
+  const index=answers.length, question=questions[index];
+  const {prompt,from,to,options}=question;
+  examShell(level,`
+    <h1 id="exam-heading" tabindex="-1">${level} exam</h1>
+    <form id="exam-form">
+      <fieldset>
+        <legend>Question ${index+1} of ${questions.length} · Translate into ${to==='fr'?'French':'English'}</legend>
+        <p class="exam-prompt" lang="${from}">${esc(prompt)}</p>
+        <div class="opts">${options.map((option,i)=>`<label class="opt exam-option">
+          <input type="radio" name="answer" value="${i}" required>
+          <span lang="${to}">${esc(option)}</span>
+        </label>`).join('')}</div>
+      </fieldset>
+      <button class="cta next">${index+1===questions.length?'Submit exam':'Next question'}</button>
+    </form>`);
+  $('#exam-form').onsubmit=event=>{
+    event.preventDefault();
+    const selected=new FormData(event.currentTarget).get('answer');
+    if(selected===null) return;
+    answers.push(options[Number(selected)]);
+    if(answers.length===questions.length) renderExamResult(attempt);
+    else renderExamQuestion(attempt);
+  };
+}
+
+function renderExamResult({level,questions,answers}){
+  const missed=questions.filter((question,index)=>answers[index]!==question.correct);
+  const score=questions.length-missed.length, passed=score>=EXAM_PASS;
+  const nextIndex=LEVELS.indexOf(level)+1, next=LEVELS[nextIndex];
+  if(passed){
+    S.examPasses={...S.examPasses,[level]:true};
+    if(next) S.unlockedLevel=Math.max(S.unlockedLevel||0,nextIndex);
+    save();
+  }
+  examShell(level,`<div class="panel">
+    <h1 id="exam-heading" tabindex="-1">${level} exam ${passed?'passed':'results'}</h1>
+    <p><strong>${score} of ${questions.length} correct.</strong>
+      ${passed ? (next ? `${next} is unlocked.` : 'You completed the B2 vocabulary exam.') :
+        `You need ${EXAM_PASS} correct answers to pass.`}</p>
+    ${missed.length ? `<details class="exam-corrections">
+      <summary>Review ${missed.length} missed ${missed.length===1?'answer':'answers'}</summary>
+      <ul>${missed.map(question=>`<li><span lang="${question.from}">${esc(question.prompt)}</span>
+        <strong lang="${question.to}">${esc(question.correct)}</strong></li>`).join('')}</ul>
+    </details>` : ''}
+    ${passed && next ? `<a class="cta" href="${levelLink(next)}">Start ${next}</a>` : ''}
+    <button type="button" class="cta alt level-review" id="exam-retry">Retake exam</button>
+  </div>`);
+  $('#exam-retry').onclick=()=>renderExamIntro(level);
+  if(passed) confetti();
 }
 
 // Session animation
@@ -440,9 +568,6 @@ async function boot(){
     BYID = Object.fromEntries(CARDS.map(c=>[c.id,c]));
     BYCAT = {}; CARDS.forEach(c=>(BYCAT[c.cat]=BYCAT[c.cat]||[]).push(c));
     BYLEVEL = Object.fromEntries(LEVELS.map(level=>[level,CARDS.filter(c=>c.level===level)]));
-    const previous=S.unlockedLevel||0;
-    advanceLevels();
-    if(S.unlockedLevel!==previous) save();
   }catch(e){ $('#app').innerHTML='<div class="empty"><p>The word list could not load. Check your connection and reload the page.</p></div>'; return; }
   render();
   askForName();
