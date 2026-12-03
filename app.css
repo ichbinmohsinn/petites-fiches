@@ -280,8 +280,19 @@ a{color:inherit}
 .danger{border:0;background:transparent;color:var(--fem);font-weight:700;padding:0;text-decoration:underline}
 .gate{max-width:520px;margin:10px auto;text-align:center}
 .gate .panel p{margin-bottom:18px}
-.sitefoot{margin-top:48px;padding-top:18px;border-top:1px solid var(--line-strong);font-size:13px;color:var(--ink-faint);display:flex;gap:18px;flex-wrap:wrap}
+.sitefoot{margin-top:48px;padding-top:18px;border-top:1px solid var(--line-strong);font-size:14px;color:var(--ink-soft);display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap}
 .sitefoot a{color:inherit}
+.footer-credit,.footer-links,.footer-socials{display:flex;align-items:center;flex-wrap:wrap}
+.footer-credit{gap:6px}
+.footer-links{gap:16px}
+.footer-socials{gap:2px}
+.footer-heart{color:var(--fem)}
+.footer-social{display:grid;place-items:center;min-width:36px;min-height:36px;border-radius:8px}
+.footer-social:hover{color:var(--masc);background:var(--line)}
+.footer-social::before{content:"";width:18px;height:18px;background:currentColor;mask:var(--social-icon) center/contain no-repeat}
+.footer-social.linkedin{--social-icon:url("/icons/linkedin.svg")}
+.footer-social.github{--social-icon:url("/icons/github.svg")}
+.footer-social.gmail{--social-icon:url("/icons/gmail.svg")}
 .share-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
 .nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
