@@ -4,6 +4,8 @@ Petites Fiches is a French vocabulary app with 1,856 cards across 80 decks from 
 
 You can [study in your browser](https://petites-fiches.vercel.app/) without an account. Progress stays in the browser you use.
 
+Claude Code and Codex assisted with development.
+
 ## Study tools
 
 - Browse A1, A2, B1 and B2 decks or search the current level in French or English.
