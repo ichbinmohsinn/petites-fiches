@@ -514,6 +514,134 @@
    "group": "Discussion",
    "count": 10,
    "level": "B2"
+  },
+  {
+   "id": "a1-library",
+   "name": "At the Library",
+   "emoji": "📚",
+   "group": "Daily Life",
+   "count": 10,
+   "level": "A1"
+  },
+  {
+   "id": "a1-forms",
+   "name": "Forms and Personal Details",
+   "emoji": "📝",
+   "group": "Essentials",
+   "count": 10,
+   "level": "A1"
+  },
+  {
+   "id": "a1-getting-ready",
+   "name": "Getting Ready",
+   "emoji": "🎒",
+   "group": "Daily Life",
+   "count": 10,
+   "level": "A1"
+  },
+  {
+   "id": "a1-cafe",
+   "name": "At a Café",
+   "emoji": "☕",
+   "group": "Food & Drink",
+   "count": 10,
+   "level": "A1"
+  },
+  {
+   "id": "a2-post-office",
+   "name": "Post and Parcels",
+   "emoji": "📦",
+   "group": "Out & About",
+   "count": 10,
+   "level": "A2"
+  },
+  {
+   "id": "a2-pharmacy",
+   "name": "At the Pharmacy",
+   "emoji": "🩹",
+   "group": "Out & About",
+   "count": 10,
+   "level": "A2"
+  },
+  {
+   "id": "a2-repairs",
+   "name": "Repairs and Problems",
+   "emoji": "🔧",
+   "group": "Daily Life",
+   "count": 10,
+   "level": "A2"
+  },
+  {
+   "id": "a2-cinema",
+   "name": "At the Cinema",
+   "emoji": "🎬",
+   "group": "Free Time",
+   "count": 10,
+   "level": "A2"
+  },
+  {
+   "id": "b1-housing",
+   "name": "Renting a Home",
+   "emoji": "🏠",
+   "group": "Daily Life",
+   "count": 10,
+   "level": "B1"
+  },
+  {
+   "id": "b1-volunteering",
+   "name": "Volunteering and Community",
+   "emoji": "🤝",
+   "group": "Society",
+   "count": 10,
+   "level": "B1"
+  },
+  {
+   "id": "b1-employment",
+   "name": "Working Conditions",
+   "emoji": "💼",
+   "group": "Work & Study",
+   "count": 10,
+   "level": "B1"
+  },
+  {
+   "id": "b1-online-safety",
+   "name": "Online Accounts and Privacy",
+   "emoji": "🔐",
+   "group": "Technology",
+   "count": 10,
+   "level": "B1"
+  },
+  {
+   "id": "b2-public-policy",
+   "name": "Public Policy and Institutions",
+   "emoji": "🏛️",
+   "group": "Society",
+   "count": 10,
+   "level": "B2"
+  },
+  {
+   "id": "b2-economy",
+   "name": "Economy and Living Standards",
+   "emoji": "📈",
+   "group": "Society",
+   "count": 10,
+   "level": "B2"
+  },
+  {
+   "id": "b2-research",
+   "name": "Research Methods",
+   "emoji": "🔎",
+   "group": "Work & Study",
+   "count": 10,
+   "level": "B2"
+  },
+  {
+   "id": "b2-editing",
+   "name": "Writing and Revision",
+   "emoji": "✍️",
+   "group": "Work & Study",
+   "count": 10,
+   "level": "B2"
   }
  ],
  "cards": [
@@ -12674,6 +12802,1205 @@
    "fr": "Encore faut-il que les moyens suivent.",
    "en": "The necessary resources still have to be made available.",
    "cat": "b2-conditions"
+  },
+  {
+   "id": "a1-library-001",
+   "fr": "un album illustré",
+   "en": "an illustrated book",
+   "cat": "a1-library",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a1-library-002",
+   "fr": "un coin lecture",
+   "en": "a reading corner",
+   "cat": "a1-library",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a1-library-003",
+   "fr": "une carte de bibliothèque",
+   "en": "a library card",
+   "cat": "a1-library",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "a1-library-004",
+   "fr": "un lecteur",
+   "en": "a reader",
+   "cat": "a1-library",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a1-library-005",
+   "fr": "un marque-page",
+   "en": "a bookmark",
+   "cat": "a1-library",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a1-library-006",
+   "fr": "emprunter un livre",
+   "en": "to borrow a book",
+   "cat": "a1-library",
+   "type": "verb"
+  },
+  {
+   "id": "a1-library-007",
+   "fr": "rendre un livre",
+   "en": "to return a book",
+   "cat": "a1-library",
+   "type": "verb"
+  },
+  {
+   "id": "a1-library-008",
+   "fr": "La bibliothèque est fermée aujourd’hui.",
+   "en": "The library is closed today.",
+   "cat": "a1-library",
+   "type": "phrase"
+  },
+  {
+   "id": "a1-library-009",
+   "fr": "Où sont les livres pour enfants ?",
+   "en": "Where are the children’s books?",
+   "cat": "a1-library",
+   "type": "phrase"
+  },
+  {
+   "id": "a1-library-010",
+   "fr": "Je cherche un livre en français.",
+   "en": "I’m looking for a book in French.",
+   "cat": "a1-library",
+   "type": "phrase"
+  },
+  {
+   "id": "a1-forms-001",
+   "fr": "un prénom",
+   "en": "a first name",
+   "cat": "a1-forms",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a1-forms-002",
+   "fr": "un nom de famille",
+   "en": "a family name",
+   "cat": "a1-forms",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a1-forms-003",
+   "fr": "une date de naissance",
+   "en": "a date of birth",
+   "cat": "a1-forms",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "a1-forms-004",
+   "fr": "un code postal",
+   "en": "a postcode",
+   "cat": "a1-forms",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a1-forms-005",
+   "fr": "un numéro de rue",
+   "en": "a street number",
+   "cat": "a1-forms",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a1-forms-006",
+   "fr": "une case à cocher",
+   "en": "a checkbox",
+   "cat": "a1-forms",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "a1-forms-007",
+   "fr": "écrire en lettres majuscules",
+   "en": "to write in capital letters",
+   "cat": "a1-forms",
+   "type": "verb"
+  },
+  {
+   "id": "a1-forms-008",
+   "fr": "Je signe ici ?",
+   "en": "Do I sign here?",
+   "cat": "a1-forms",
+   "type": "phrase"
+  },
+  {
+   "id": "a1-forms-009",
+   "fr": "Vous pouvez répéter le numéro ?",
+   "en": "Can you repeat the number?",
+   "cat": "a1-forms",
+   "type": "phrase"
+  },
+  {
+   "id": "a1-forms-010",
+   "fr": "Cette case est vide.",
+   "en": "This box is empty.",
+   "cat": "a1-forms",
+   "type": "phrase"
+  },
+  {
+   "id": "a1-getting-ready-001",
+   "fr": "un porte-clés",
+   "en": "a key ring",
+   "cat": "a1-getting-ready",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a1-getting-ready-002",
+   "fr": "une gourde",
+   "en": "a reusable water bottle",
+   "cat": "a1-getting-ready",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "a1-getting-ready-003",
+   "fr": "un mouchoir en papier",
+   "en": "a paper tissue",
+   "cat": "a1-getting-ready",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a1-getting-ready-004",
+   "fr": "un étui à lunettes",
+   "en": "a glasses case",
+   "cat": "a1-getting-ready",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a1-getting-ready-005",
+   "fr": "une pile",
+   "en": "a battery",
+   "cat": "a1-getting-ready",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "a1-getting-ready-006",
+   "fr": "un sac en tissu",
+   "en": "a cloth bag",
+   "cat": "a1-getting-ready",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a1-getting-ready-007",
+   "fr": "fermer son sac",
+   "en": "to close one’s bag",
+   "cat": "a1-getting-ready",
+   "type": "verb"
+  },
+  {
+   "id": "a1-getting-ready-008",
+   "fr": "J’ai laissé mes clés à la maison.",
+   "en": "I left my keys at home.",
+   "cat": "a1-getting-ready",
+   "type": "phrase"
+  },
+  {
+   "id": "a1-getting-ready-009",
+   "fr": "Mon sac est sous la chaise.",
+   "en": "My bag is under the chair.",
+   "cat": "a1-getting-ready",
+   "type": "phrase"
+  },
+  {
+   "id": "a1-getting-ready-010",
+   "fr": "Ce parapluie est à moi.",
+   "en": "This umbrella is mine.",
+   "cat": "a1-getting-ready",
+   "type": "phrase"
+  },
+  {
+   "id": "a1-cafe-001",
+   "fr": "un café allongé",
+   "en": "an espresso with extra hot water",
+   "cat": "a1-cafe",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a1-cafe-002",
+   "fr": "un thé à la menthe",
+   "en": "mint tea",
+   "cat": "a1-cafe",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a1-cafe-003",
+   "fr": "un jus de pomme",
+   "en": "apple juice",
+   "cat": "a1-cafe",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a1-cafe-004",
+   "fr": "une tartine beurrée",
+   "en": "a slice of buttered bread",
+   "cat": "a1-cafe",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "a1-cafe-005",
+   "fr": "un croissant aux amandes",
+   "en": "an almond croissant",
+   "cat": "a1-cafe",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a1-cafe-006",
+   "fr": "un verre de lait",
+   "en": "a glass of milk",
+   "cat": "a1-cafe",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a1-cafe-007",
+   "fr": "commander au comptoir",
+   "en": "to order at the counter",
+   "cat": "a1-cafe",
+   "type": "verb"
+  },
+  {
+   "id": "a1-cafe-008",
+   "fr": "Un café et un croissant, s’il vous plaît.",
+   "en": "A coffee and a croissant, please.",
+   "cat": "a1-cafe",
+   "type": "phrase"
+  },
+  {
+   "id": "a1-cafe-009",
+   "fr": "Je voudrais du lait dans mon café.",
+   "en": "I’d like some milk in my coffee.",
+   "cat": "a1-cafe",
+   "type": "phrase"
+  },
+  {
+   "id": "a1-cafe-010",
+   "fr": "Je prends mon café sans sucre.",
+   "en": "I take my coffee without sugar.",
+   "cat": "a1-cafe",
+   "type": "phrase"
+  },
+  {
+   "id": "a2-post-office-001",
+   "fr": "un avis de passage",
+   "en": "a missed delivery notice",
+   "cat": "a2-post-office",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a2-post-office-002",
+   "fr": "un numéro de suivi",
+   "en": "a tracking number",
+   "cat": "a2-post-office",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a2-post-office-003",
+   "fr": "une lettre recommandée",
+   "en": "a registered letter",
+   "cat": "a2-post-office",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "a2-post-office-004",
+   "fr": "un accusé de réception",
+   "en": "an acknowledgement of receipt",
+   "cat": "a2-post-office",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a2-post-office-005",
+   "fr": "un point de retrait",
+   "en": "a collection point",
+   "cat": "a2-post-office",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a2-post-office-006",
+   "fr": "affranchir une lettre",
+   "en": "to pay the postage on a letter",
+   "cat": "a2-post-office",
+   "type": "verb"
+  },
+  {
+   "id": "a2-post-office-007",
+   "fr": "peser un colis",
+   "en": "to weigh a parcel",
+   "cat": "a2-post-office",
+   "type": "verb"
+  },
+  {
+   "id": "a2-post-office-008",
+   "fr": "J’attends un colis depuis lundi.",
+   "en": "I’ve been waiting for a parcel since Monday.",
+   "cat": "a2-post-office",
+   "type": "phrase"
+  },
+  {
+   "id": "a2-post-office-009",
+   "fr": "Je voudrais envoyer ce colis à l’étranger.",
+   "en": "I’d like to send this parcel abroad.",
+   "cat": "a2-post-office",
+   "type": "phrase"
+  },
+  {
+   "id": "a2-post-office-010",
+   "fr": "Est-ce que je peux venir le chercher ce soir ?",
+   "en": "Can I come and pick it up this evening?",
+   "cat": "a2-post-office",
+   "type": "phrase"
+  },
+  {
+   "id": "a2-pharmacy-001",
+   "fr": "une ordonnance médicale",
+   "en": "a medical prescription",
+   "cat": "a2-pharmacy",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "a2-pharmacy-002",
+   "fr": "un pansement adhésif",
+   "en": "an adhesive bandage",
+   "cat": "a2-pharmacy",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a2-pharmacy-003",
+   "fr": "un médicament générique",
+   "en": "a generic medicine",
+   "cat": "a2-pharmacy",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a2-pharmacy-004",
+   "fr": "un effet secondaire",
+   "en": "a side effect",
+   "cat": "a2-pharmacy",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a2-pharmacy-005",
+   "fr": "une boîte de comprimés",
+   "en": "a box of tablets",
+   "cat": "a2-pharmacy",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "a2-pharmacy-006",
+   "fr": "lire la notice",
+   "en": "to read the patient information leaflet",
+   "cat": "a2-pharmacy",
+   "type": "verb"
+  },
+  {
+   "id": "a2-pharmacy-007",
+   "fr": "un produit sans ordonnance",
+   "en": "a product available without a prescription",
+   "cat": "a2-pharmacy",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a2-pharmacy-008",
+   "fr": "J’ai oublié mon ordonnance chez moi.",
+   "en": "I left my prescription at home.",
+   "cat": "a2-pharmacy",
+   "type": "phrase"
+  },
+  {
+   "id": "a2-pharmacy-009",
+   "fr": "Ce médicament est-il disponible ?",
+   "en": "Is this medicine available?",
+   "cat": "a2-pharmacy",
+   "type": "phrase"
+  },
+  {
+   "id": "a2-pharmacy-010",
+   "fr": "Où est la pharmacie la plus proche ?",
+   "en": "Where is the nearest pharmacy?",
+   "cat": "a2-pharmacy",
+   "type": "phrase"
+  },
+  {
+   "id": "a2-repairs-001",
+   "fr": "une fuite d’eau",
+   "en": "a water leak",
+   "cat": "a2-repairs",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "a2-repairs-002",
+   "fr": "une ampoule grillée",
+   "en": "a burnt-out light bulb",
+   "cat": "a2-repairs",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "a2-repairs-003",
+   "fr": "un robinet qui goutte",
+   "en": "a dripping tap",
+   "cat": "a2-repairs",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a2-repairs-004",
+   "fr": "une prise qui ne fonctionne pas",
+   "en": "an electrical outlet that does not work",
+   "cat": "a2-repairs",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "a2-repairs-005",
+   "fr": "une panne de courant",
+   "en": "a power outage",
+   "cat": "a2-repairs",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "a2-repairs-006",
+   "fr": "faire réparer son vélo",
+   "en": "to get one’s bike repaired",
+   "cat": "a2-repairs",
+   "type": "verb"
+  },
+  {
+   "id": "a2-repairs-007",
+   "fr": "changer une roue",
+   "en": "to change a wheel",
+   "cat": "a2-repairs",
+   "type": "verb"
+  },
+  {
+   "id": "a2-repairs-008",
+   "fr": "Le chauffage ne marche plus.",
+   "en": "The heating has stopped working.",
+   "cat": "a2-repairs",
+   "type": "phrase"
+  },
+  {
+   "id": "a2-repairs-009",
+   "fr": "Vous pouvez passer demain matin ?",
+   "en": "Can you come by tomorrow morning?",
+   "cat": "a2-repairs",
+   "type": "phrase"
+  },
+  {
+   "id": "a2-repairs-010",
+   "fr": "Combien va coûter la réparation ?",
+   "en": "How much will the repair cost?",
+   "cat": "a2-repairs",
+   "type": "phrase"
+  },
+  {
+   "id": "a2-cinema-001",
+   "fr": "une séance du soir",
+   "en": "an evening screening",
+   "cat": "a2-cinema",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "a2-cinema-002",
+   "fr": "une place numérotée",
+   "en": "a numbered seat",
+   "cat": "a2-cinema",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "a2-cinema-003",
+   "fr": "un film sous-titré",
+   "en": "a film with subtitles",
+   "cat": "a2-cinema",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a2-cinema-004",
+   "fr": "une bande-annonce",
+   "en": "a trailer",
+   "cat": "a2-cinema",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "a2-cinema-005",
+   "fr": "un tarif réduit",
+   "en": "a discounted ticket price",
+   "cat": "a2-cinema",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "a2-cinema-006",
+   "fr": "réserver deux places",
+   "en": "to book two seats",
+   "cat": "a2-cinema",
+   "type": "verb"
+  },
+  {
+   "id": "a2-cinema-007",
+   "fr": "choisir un film",
+   "en": "to choose a film",
+   "cat": "a2-cinema",
+   "type": "verb"
+  },
+  {
+   "id": "a2-cinema-008",
+   "fr": "La séance de vingt heures est complète.",
+   "en": "The eight o’clock screening is sold out.",
+   "cat": "a2-cinema",
+   "type": "phrase"
+  },
+  {
+   "id": "a2-cinema-009",
+   "fr": "Les places sont moins chères le matin.",
+   "en": "Tickets are cheaper in the morning.",
+   "cat": "a2-cinema",
+   "type": "phrase"
+  },
+  {
+   "id": "a2-cinema-010",
+   "fr": "Tu préfères une comédie ou un documentaire ?",
+   "en": "Would you prefer a comedy or a documentary?",
+   "cat": "a2-cinema",
+   "type": "phrase"
+  },
+  {
+   "id": "b1-housing-001",
+   "fr": "un bail de location",
+   "en": "a rental agreement",
+   "cat": "b1-housing",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b1-housing-002",
+   "fr": "un dépôt de garantie",
+   "en": "a security deposit",
+   "cat": "b1-housing",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b1-housing-003",
+   "fr": "un état des lieux",
+   "en": "a property condition report",
+   "cat": "b1-housing",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b1-housing-004",
+   "fr": "un délai de préavis",
+   "en": "a notice period",
+   "cat": "b1-housing",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b1-housing-005",
+   "fr": "un logement meublé",
+   "en": "a furnished property",
+   "cat": "b1-housing",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b1-housing-006",
+   "fr": "des charges locatives",
+   "en": "rental charges",
+   "cat": "b1-housing",
+   "type": "noun"
+  },
+  {
+   "id": "b1-housing-007",
+   "fr": "renouveler un bail",
+   "en": "to renew a lease",
+   "cat": "b1-housing",
+   "type": "verb"
+  },
+  {
+   "id": "b1-housing-008",
+   "fr": "résilier un contrat de location",
+   "en": "to terminate a rental agreement",
+   "cat": "b1-housing",
+   "type": "verb"
+  },
+  {
+   "id": "b1-housing-009",
+   "fr": "Les charges sont-elles comprises dans le loyer ?",
+   "en": "Are charges included in the rent?",
+   "cat": "b1-housing",
+   "type": "phrase"
+  },
+  {
+   "id": "b1-housing-010",
+   "fr": "Nous avons signalé la fuite au propriétaire.",
+   "en": "We reported the leak to the landlord.",
+   "cat": "b1-housing",
+   "type": "phrase"
+  },
+  {
+   "id": "b1-volunteering-001",
+   "fr": "une association de quartier",
+   "en": "a neighbourhood association",
+   "cat": "b1-volunteering",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "b1-volunteering-002",
+   "fr": "une collecte de vêtements",
+   "en": "a clothing drive",
+   "cat": "b1-volunteering",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "b1-volunteering-003",
+   "fr": "un don en nature",
+   "en": "a donation of goods",
+   "cat": "b1-volunteering",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b1-volunteering-004",
+   "fr": "une permanence",
+   "en": "a regular drop-in session",
+   "cat": "b1-volunteering",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "b1-volunteering-005",
+   "fr": "un besoin urgent",
+   "en": "an urgent need",
+   "cat": "b1-volunteering",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b1-volunteering-006",
+   "fr": "recruter des bénévoles",
+   "en": "to recruit volunteers",
+   "cat": "b1-volunteering",
+   "type": "verb"
+  },
+  {
+   "id": "b1-volunteering-007",
+   "fr": "s’engager auprès d’une association",
+   "en": "to get involved with a community organisation",
+   "cat": "b1-volunteering",
+   "type": "verb"
+  },
+  {
+   "id": "b1-volunteering-008",
+   "fr": "venir en aide à quelqu’un",
+   "en": "to help someone in need",
+   "cat": "b1-volunteering",
+   "type": "verb"
+  },
+  {
+   "id": "b1-volunteering-009",
+   "fr": "Le centre accueille des familles toute l’année.",
+   "en": "The centre welcomes families throughout the year.",
+   "cat": "b1-volunteering",
+   "type": "phrase"
+  },
+  {
+   "id": "b1-volunteering-010",
+   "fr": "On pourrait organiser une collecte samedi prochain.",
+   "en": "We could organise a collection next Saturday.",
+   "cat": "b1-volunteering",
+   "type": "phrase"
+  },
+  {
+   "id": "b1-employment-001",
+   "fr": "un contrat à durée déterminée",
+   "en": "a fixed-term contract",
+   "cat": "b1-employment",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b1-employment-002",
+   "fr": "un poste à temps partiel",
+   "en": "a part-time position",
+   "cat": "b1-employment",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b1-employment-003",
+   "fr": "une période d’essai",
+   "en": "a probationary period",
+   "cat": "b1-employment",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "b1-employment-004",
+   "fr": "des horaires aménagés",
+   "en": "adjusted working hours",
+   "cat": "b1-employment",
+   "type": "noun"
+  },
+  {
+   "id": "b1-employment-005",
+   "fr": "un bulletin de paie",
+   "en": "a payslip",
+   "cat": "b1-employment",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b1-employment-006",
+   "fr": "demander un congé",
+   "en": "to request leave",
+   "cat": "b1-employment",
+   "type": "verb"
+  },
+  {
+   "id": "b1-employment-007",
+   "fr": "effectuer des heures supplémentaires",
+   "en": "to work overtime",
+   "cat": "b1-employment",
+   "type": "verb"
+  },
+  {
+   "id": "b1-employment-008",
+   "fr": "négocier son salaire",
+   "en": "to negotiate one’s salary",
+   "cat": "b1-employment",
+   "type": "verb"
+  },
+  {
+   "id": "b1-employment-009",
+   "fr": "Je souhaiterais travailler à distance deux jours par semaine.",
+   "en": "I’d like to work remotely two days a week.",
+   "cat": "b1-employment",
+   "type": "phrase"
+  },
+  {
+   "id": "b1-employment-010",
+   "fr": "Le poste est à pourvoir dès le mois prochain.",
+   "en": "The position is available from next month.",
+   "cat": "b1-employment",
+   "type": "phrase"
+  },
+  {
+   "id": "b1-online-safety-001",
+   "fr": "un courriel frauduleux",
+   "en": "a fraudulent email",
+   "cat": "b1-online-safety",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b1-online-safety-002",
+   "fr": "une pièce jointe suspecte",
+   "en": "a suspicious attachment",
+   "cat": "b1-online-safety",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "b1-online-safety-003",
+   "fr": "un code de vérification",
+   "en": "a verification code",
+   "cat": "b1-online-safety",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b1-online-safety-004",
+   "fr": "une sauvegarde automatique",
+   "en": "an automatic backup",
+   "cat": "b1-online-safety",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "b1-online-safety-005",
+   "fr": "des données personnelles",
+   "en": "personal data",
+   "cat": "b1-online-safety",
+   "type": "noun"
+  },
+  {
+   "id": "b1-online-safety-006",
+   "fr": "activer la double authentification",
+   "en": "to turn on two-factor authentication",
+   "cat": "b1-online-safety",
+   "type": "verb"
+  },
+  {
+   "id": "b1-online-safety-007",
+   "fr": "réinitialiser un mot de passe",
+   "en": "to reset a password",
+   "cat": "b1-online-safety",
+   "type": "verb"
+  },
+  {
+   "id": "b1-online-safety-008",
+   "fr": "signaler un message indésirable",
+   "en": "to report a spam message",
+   "cat": "b1-online-safety",
+   "type": "verb"
+  },
+  {
+   "id": "b1-online-safety-009",
+   "fr": "J’ai perdu l’accès à mon compte.",
+   "en": "I’ve lost access to my account.",
+   "cat": "b1-online-safety",
+   "type": "phrase"
+  },
+  {
+   "id": "b1-online-safety-010",
+   "fr": "Vérifie l’adresse de l’expéditeur avant de répondre.",
+   "en": "Check the sender’s address before replying.",
+   "cat": "b1-online-safety",
+   "type": "phrase"
+  },
+  {
+   "id": "b2-public-policy-001",
+   "fr": "un projet de loi",
+   "en": "a government bill",
+   "cat": "b2-public-policy",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b2-public-policy-002",
+   "fr": "un amendement parlementaire",
+   "en": "a parliamentary amendment",
+   "cat": "b2-public-policy",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b2-public-policy-003",
+   "fr": "un décret d’application",
+   "en": "an implementing decree",
+   "cat": "b2-public-policy",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b2-public-policy-004",
+   "fr": "une consultation publique",
+   "en": "a public consultation",
+   "cat": "b2-public-policy",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "b2-public-policy-005",
+   "fr": "un dispositif d’aide",
+   "en": "a support scheme",
+   "cat": "b2-public-policy",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b2-public-policy-006",
+   "fr": "mettre en œuvre une mesure",
+   "en": "to implement a measure",
+   "cat": "b2-public-policy",
+   "type": "verb"
+  },
+  {
+   "id": "b2-public-policy-007",
+   "fr": "soumettre un texte au vote",
+   "en": "to put a bill to a vote",
+   "cat": "b2-public-policy",
+   "type": "verb"
+  },
+  {
+   "id": "b2-public-policy-008",
+   "fr": "évaluer les effets d’une réforme",
+   "en": "to assess the effects of a reform",
+   "cat": "b2-public-policy",
+   "type": "verb"
+  },
+  {
+   "id": "b2-public-policy-009",
+   "fr": "La mesure entrera en vigueur au début de l’année prochaine.",
+   "en": "The measure will take effect at the start of next year.",
+   "cat": "b2-public-policy",
+   "type": "phrase"
+  },
+  {
+   "id": "b2-public-policy-010",
+   "fr": "L’adoption du texte ne garantit pas son application immédiate.",
+   "en": "Adoption of the text does not guarantee its immediate implementation.",
+   "cat": "b2-public-policy",
+   "type": "phrase"
+  },
+  {
+   "id": "b2-economy-001",
+   "fr": "le pouvoir d’achat des ménages",
+   "en": "household purchasing power",
+   "cat": "b2-economy",
+   "type": "noun"
+  },
+  {
+   "id": "b2-economy-002",
+   "fr": "un indice des prix à la consommation",
+   "en": "a consumer price index",
+   "cat": "b2-economy",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b2-economy-003",
+   "fr": "le seuil de pauvreté",
+   "en": "the poverty line",
+   "cat": "b2-economy",
+   "type": "noun"
+  },
+  {
+   "id": "b2-economy-004",
+   "fr": "le revenu disponible",
+   "en": "disposable income",
+   "cat": "b2-economy",
+   "type": "noun"
+  },
+  {
+   "id": "b2-economy-005",
+   "fr": "une hausse du coût de la vie",
+   "en": "a rise in the cost of living",
+   "cat": "b2-economy",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "b2-economy-006",
+   "fr": "un ralentissement de la croissance",
+   "en": "a slowdown in growth",
+   "cat": "b2-economy",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b2-economy-007",
+   "fr": "creuser les inégalités",
+   "en": "to widen inequalities",
+   "cat": "b2-economy",
+   "type": "verb"
+  },
+  {
+   "id": "b2-economy-008",
+   "fr": "atténuer les effets de l’inflation",
+   "en": "to soften the effects of inflation",
+   "cat": "b2-economy",
+   "type": "verb"
+  },
+  {
+   "id": "b2-economy-009",
+   "fr": "La hausse des salaires n’a pas compensé celle des prix.",
+   "en": "The rise in wages did not offset the rise in prices.",
+   "cat": "b2-economy",
+   "type": "phrase"
+  },
+  {
+   "id": "b2-economy-010",
+   "fr": "L’écart entre les deux groupes s’est réduit au fil du temps.",
+   "en": "The gap between the two groups narrowed over time.",
+   "cat": "b2-economy",
+   "type": "phrase"
+  },
+  {
+   "id": "b2-research-001",
+   "fr": "un biais de sélection",
+   "en": "selection bias",
+   "cat": "b2-research",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b2-research-002",
+   "fr": "une marge d’erreur",
+   "en": "a margin of error",
+   "cat": "b2-research",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "b2-research-003",
+   "fr": "un groupe témoin",
+   "en": "a control group",
+   "cat": "b2-research",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b2-research-004",
+   "fr": "une étude longitudinale",
+   "en": "a longitudinal study",
+   "cat": "b2-research",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "b2-research-005",
+   "fr": "les variables de confusion",
+   "en": "confounding variables",
+   "cat": "b2-research",
+   "type": "noun"
+  },
+  {
+   "id": "b2-research-006",
+   "fr": "reproduire les résultats",
+   "en": "to replicate the results",
+   "cat": "b2-research",
+   "type": "verb"
+  },
+  {
+   "id": "b2-research-007",
+   "fr": "écarter une hypothèse",
+   "en": "to rule out a hypothesis",
+   "cat": "b2-research",
+   "type": "verb"
+  },
+  {
+   "id": "b2-research-008",
+   "fr": "formuler une conclusion provisoire",
+   "en": "to draw a preliminary conclusion",
+   "cat": "b2-research",
+   "type": "verb"
+  },
+  {
+   "id": "b2-research-009",
+   "fr": "Cette méthode a ses limites malgré la taille de l’échantillon.",
+   "en": "This method has limitations despite the size of the sample.",
+   "cat": "b2-research",
+   "type": "phrase"
+  },
+  {
+   "id": "b2-research-010",
+   "fr": "La corrélation observée ne suffit pas à prouver une relation de cause à effet.",
+   "en": "The observed correlation is insufficient to prove a causal relationship.",
+   "cat": "b2-research",
+   "type": "phrase"
+  },
+  {
+   "id": "b2-editing-001",
+   "fr": "un registre soutenu",
+   "en": "a formal register",
+   "cat": "b2-editing",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b2-editing-002",
+   "fr": "une tournure impersonnelle",
+   "en": "an impersonal construction",
+   "cat": "b2-editing",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "b2-editing-003",
+   "fr": "une formulation équivoque",
+   "en": "ambiguous wording",
+   "cat": "b2-editing",
+   "type": "noun",
+   "gender": "f"
+  },
+  {
+   "id": "b2-editing-004",
+   "fr": "un lien logique",
+   "en": "a logical connection",
+   "cat": "b2-editing",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b2-editing-005",
+   "fr": "un paragraphe de transition",
+   "en": "a bridging paragraph",
+   "cat": "b2-editing",
+   "type": "noun",
+   "gender": "m"
+  },
+  {
+   "id": "b2-editing-006",
+   "fr": "reformuler une idée sans la dénaturer",
+   "en": "to rephrase an idea without distorting it",
+   "cat": "b2-editing",
+   "type": "verb"
+  },
+  {
+   "id": "b2-editing-007",
+   "fr": "alléger une phrase",
+   "en": "to streamline a sentence",
+   "cat": "b2-editing",
+   "type": "verb"
+  },
+  {
+   "id": "b2-editing-008",
+   "fr": "lever une ambiguïté",
+   "en": "to clear up an ambiguity",
+   "cat": "b2-editing",
+   "type": "verb"
+  },
+  {
+   "id": "b2-editing-009",
+   "fr": "L’auteur emploie un ton volontairement distant.",
+   "en": "The author deliberately uses a detached tone.",
+   "cat": "b2-editing",
+   "type": "phrase"
+  },
+  {
+   "id": "b2-editing-010",
+   "fr": "Cette citation gagnerait à être replacée dans son contexte.",
+   "en": "This quotation would benefit from being put back into context.",
+   "cat": "b2-editing",
+   "type": "phrase"
   }
  ]
 }
