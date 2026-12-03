@@ -12,12 +12,47 @@ const DAY = 86400000, INTERVALS=[0,1,3,7,14,30], SESSION_SIZE = 12;
 
 // Local study progress
 const KEY='petites-fiches-v1';
-function fresh(){ return {cards:{},xp:0,streak:0,lastDay:null,today:{date:null,n:0},goal:20,dir:'fr',week:{key:null,xp:0},games:{played:0,won:0,lastCode:null},since:Date.now(),owner:null}; }
-function normalize(s){ const f=fresh(); s=Object.assign(f,s||{}); s.week=s.week||f.week; s.games=Object.assign(f.games,s.games||{}); s.today=s.today||f.today; s.cards=s.cards||{}; return s; }
-function loadLocal(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.cards) return normalize(s); }catch(e){} return fresh(); }
-const S = loadLocal();
+function freshProgress(){
+  return {
+    cards:{},
+    xp:0,
+    streak:0,
+    lastDay:null,
+    today:{date:null,n:0},
+    goal:20,
+    dir:'fr',
+    week:{key:null,xp:0},
+    games:{played:0,won:0,lastCode:null},
+    since:Date.now(),
+    owner:null,
+  };
+}
 
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function loadProgress(){
+  const defaults=freshProgress();
+  try {
+    const saved=JSON.parse(localStorage.getItem(KEY));
+    if(!saved?.cards) return defaults;
+    return {
+      ...defaults,
+      ...saved,
+      today:saved.today || defaults.today,
+      week:saved.week || defaults.week,
+      games:{...defaults.games,...saved.games},
+    };
+  } catch {
+    return defaults;
+  }
+}
+const S=loadProgress();
+
+function save(){
+  try {
+    localStorage.setItem(KEY,JSON.stringify(S));
+  } catch {
+    // Study can continue in memory if the browser blocks storage.
+  }
+}
 
 // DOM and study helpers
 const $=(sel,el=document)=>el.querySelector(sel);
@@ -425,7 +460,7 @@ function renderDone(){
   keyHandler=null;
   const s=session, total=s.right+s.wrong, acc= total? Math.round(s.right/total*100):0, gained=S.xp-s.xp0;
   const title = acc>=90?'Excellent !':acc>=70?'Très bien !':acc>=50?'Pas mal !':'Courage !';
-  const scrawl = acc>=90?'bravo, 20/20':acc>=70?'keep it up':acc>=50?'getting there':'practice makes perfect';
+  const scrawl = acc>=90?'bravo !':acc>=70?'keep it up':acc>=50?'getting there':'practice makes perfect';
   $('#app').innerHTML = topbar(s.level)+`<section class="done">
     <h1>${title}</h1><span class="scrawl">${scrawl}</span>
     <div class="stats"><div class="stat"><b>${acc}%</b><span>correct</span></div><div class="stat"><b>+${gained}</b><span>points</span></div><div class="stat"><b>${s.newLearned}</b><span>new cards learned</span></div></div>

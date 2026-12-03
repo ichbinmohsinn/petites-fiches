@@ -1,15 +1,15 @@
 # Petites Fiches
 
-Petites Fiches is a browser app for practising French vocabulary from A1 to B2. It contains 1,856 vocabulary cards across 80 themed decks, with French audio, quizzes and scheduled reviews.
+Petites Fiches is a French vocabulary app with 1,856 cards across 80 decks from A1 to B2.
 
-[Try the live demo](https://petites-fiches.vercel.app/). You can start studying as a guest, and the browser saves your progress on that device.
+You can [study in your browser](https://petites-fiches.vercel.app/) without an account. Progress stays in the browser you use.
 
 ## Study tools
 
 - Browse A1, A2, B1 and B2 decks or search the current level in French or English.
-- Take a 12 question vocabulary exam in each level. A score of at least 10 unlocks the next level. Passing B2 completes the sequence.
+- Pass the vocabulary exam with at least 10 correct answers out of 12 to unlock the next level. Passing the B2 exam completes the sequence.
 - Study flashcards in either direction and hear the French pronunciation using browser speech synthesis.
-- Take quizzes with distractors drawn from the vocabulary catalogue.
+- Practise translations with multiple choice quizzes.
 - Review cards when they are due. Correct answers move cards to longer intervals, while missed cards return sooner.
 - Track points, streaks and daily progress on the device you use to study.
 
@@ -46,11 +46,11 @@ Update `vocabulary-full.json`, then regenerate the runtime file:
 python3 build_vocab.py
 ```
 
-Each deck has a level from A1 to B2. The levels are practical difficulty estimates for vocabulary practice. Keep existing card IDs when correcting a word or changing its category so saved progress still matches.
+Keep a card’s ID when correcting a translation or moving it to another deck. The browser uses that ID to match the card to saved progress.
 
 ## Vocabulary references
 
-The levels are difficulty estimates for this app. The exams assess vocabulary and do not award a CEFR qualification.
+The level labels indicate approximate difficulty. The exams assess the vocabulary covered in the app.
 
 - [Council of Europe CEFR global scale](https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-%20cefr-3.3-common-reference-levels-global-scale)
 - [France Éducation international DELF A1 sample tasks](https://www.france-education-international.fr/en/document/delf-a1-tout-public-po)
