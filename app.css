@@ -317,3 +317,22 @@ a{color:inherit}
 .name-dialog input{width:100%;border:1px solid var(--line-strong);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;padding:10px 12px}
 .name-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .name-actions .cta{margin:0}
+
+
+/* Vocabulary exams */
+.exam-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin:0 0 24px}
+.exam-entry h2,.exam-entry p{margin:0}
+.exam-entry h2{font-size:21px}
+.exam-entry p{color:var(--ink-soft);margin-top:4px}
+.exam-entry .cta{margin:0}
+.exam fieldset{border:0;padding:0;margin:0;min-width:0}
+.exam legend{color:var(--ink-soft);font-weight:600}
+.exam-prompt{font-family:var(--f-word);font-size:clamp(22px,4vw,36px);line-height:1.2;overflow-wrap:anywhere}
+.exam-option{cursor:pointer}
+.exam-option input{width:18px;height:18px;accent-color:var(--masc);flex:none}
+.exam-option:has(input:checked){border-color:var(--masc);outline:1px solid var(--masc)}
+.exam-corrections{margin:18px 0}
+.exam-corrections summary{cursor:pointer;font-weight:600}
+.exam-corrections li{margin:8px 0}
+.exam-corrections li strong{display:block}
+@media (max-width:460px){.exam-entry{grid-template-columns:1fr}}
