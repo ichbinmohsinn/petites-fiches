@@ -113,7 +113,22 @@ function topbar(level){
     <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark mode">◐</button>
   </header>`;
 }
-function footer(){ return `<footer class="sitefoot"><span>© ${new Date().getFullYear()} ${esc(APP)}</span><a href="/privacy.html">Privacy</a><button class="linkbtn" id="shareBtn">Share this app</button></footer>`; }
+function footer(){
+  return `<footer class="sitefoot">
+    <div class="footer-credit">
+      <span>Created with <span class="footer-heart" role="img" aria-label="love">♥</span> by Mohsin</span>
+      <nav class="footer-socials" aria-label="Mohsin’s links">
+        ${CFG.linkedinUrl ? `<a href="${esc(CFG.linkedinUrl)}" aria-label="Mohsin on LinkedIn" class="footer-social linkedin"></a>` : ''}
+        <a href="https://github.com/ichbinmohsinn" aria-label="Mohsin on GitHub" class="footer-social github"></a>
+        <a href="mailto:mohsinrazakazmi14@gmail.com" aria-label="Email Mohsin via Gmail" class="footer-social gmail"></a>
+      </nav>
+    </div>
+    <div class="footer-links">
+      <a href="/privacy.html">Privacy</a>
+      <button class="linkbtn" id="shareBtn">Share this app</button>
+    </div>
+  </footer>`;
+}
 function bindTop(){
   const b=$('#themeBtn'); if(b) b.onclick=()=>{ const r=document.documentElement; const dark = r.dataset.theme? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme= dark?'light':'dark'; try{localStorage.setItem(KEY+'-theme',r.dataset.theme);}catch(e){} };
   const sh=$('#shareBtn'); if(sh) sh.onclick=shareApp;
